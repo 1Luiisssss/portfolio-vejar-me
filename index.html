@@ -285,6 +285,14 @@ details[open] p{animation:fd .4s ease}
 /* Tipografía original — Inter en todo el sitio, sin cambios */
 body,body *{font-family:'Inter',system-ui,sans-serif!important}
 #proyectos .tf-name{font-weight:800!important;letter-spacing:-.02em}
+
+/* Móvil — precios US$ visibles y título de contacto centrado */
+#servicios .price-usd{font-size:15px!important;font-weight:600;color:#d8d8d2!important}
+#servicios .card:nth-child(2) .price-usd{color:#444440!important}
+@media(max-width:760px){
+  #contacto h2{text-align:center!important;font-size:clamp(42px,12.5vw,168px)!important}
+  #contacto .eb{justify-content:center!important}
+}
 </style>
 
 </head>
@@ -357,9 +365,9 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <h2 class="h2" data-en="Choose how we work">Elige cómo trabajamos</h2>
 <p class="lead" data-en="Three ways to start. I tailor scope and price to each project.">Tres formas de empezar. Ajusto el alcance y el precio a cada proyecto.</p>
 <div class="grid" style="align-items:stretch">
-<div class="card"><h3 data-en="Identity">Identidad</h3><p data-en="For brands starting from scratch.">Para marcas que parten de cero.</p><div style="font-size:26px;font-weight:600;margin-top:20px"><span data-en="From CLP $150.000">Desde CLP $150.000</span></div><div style="font-size:12px;color:#8b8b94;margin-top:4px">≈ US$160</div><ul class="pr"><li data-en="Logo and variations">Logo y variantes</li><li data-en="Palette and typography">Paleta y tipografía</li><li data-en="Basic usage guide">Guía de uso básica</li></ul><a href="#contacto" class="btn" data-en="Get a quote">Cotizar</a></div>
-<div class="card" style="border-color:rgba(255,255,255,.7);box-shadow:0 0 60px rgba(255,255,255,.18)"><h3><span data-en="Website">Sitio web</span> <span class="pill" style="margin-left:6px" data-en="Popular">Popular</span></h3><p data-en="End-to-end design and development.">Diseño y desarrollo de punta a punta.</p><div style="font-size:26px;font-weight:600;margin-top:20px"><span data-en="From CLP $250.000">Desde CLP $250.000</span></div><div style="font-size:12px;color:#8b8b94;margin-top:4px">≈ US$265</div><ul class="pr"><li data-en="Everything in Identity">Todo lo de Identidad</li><li data-en="Responsive design">Diseño responsive</li><li data-en="Launch and tweaks">Publicación y ajustes</li><li data-en="Initial support">Soporte inicial</li></ul><a href="#contacto" class="btn" data-en="Get a quote">Cotizar</a></div>
-<div class="card"><h3 data-en="Redesign">Rediseño</h3><p data-en="For websites that need a refresh.">Para sitios que necesitan un refresh.</p><div style="font-size:26px;font-weight:600;margin-top:20px"><span data-en="From CLP $120.000">Desde CLP $120.000</span></div><div style="font-size:12px;color:#8b8b94;margin-top:4px">≈ US$130</div><ul class="pr"><li data-en="Design audit">Auditoría de diseño</li><li data-en="New interface">Nueva interfaz</li><li data-en="Figma delivery">Entrega en Figma</li></ul><a href="#contacto" class="btn" data-en="Get a quote">Cotizar</a></div>
+<div class="card"><h3 data-en="Identity">Identidad</h3><p data-en="For brands starting from scratch.">Para marcas que parten de cero.</p><div style="font-size:26px;font-weight:600;margin-top:20px"><span data-en="From CLP $150.000">Desde CLP $150.000</span></div><div class="price-usd" style="font-size:12px;color:#8b8b94;margin-top:4px">≈ US$160</div><ul class="pr"><li data-en="Logo and variations">Logo y variantes</li><li data-en="Palette and typography">Paleta y tipografía</li><li data-en="Basic usage guide">Guía de uso básica</li></ul><a href="#contacto" class="btn" data-en="Get a quote">Cotizar</a></div>
+<div class="card" style="border-color:rgba(255,255,255,.7);box-shadow:0 0 60px rgba(255,255,255,.18)"><h3><span data-en="Website">Sitio web</span> <span class="pill" style="margin-left:6px" data-en="Popular">Popular</span></h3><p data-en="End-to-end design and development.">Diseño y desarrollo de punta a punta.</p><div style="font-size:26px;font-weight:600;margin-top:20px"><span data-en="From CLP $250.000">Desde CLP $250.000</span></div><div class="price-usd" style="font-size:12px;color:#8b8b94;margin-top:4px">≈ US$265</div><ul class="pr"><li data-en="Everything in Identity">Todo lo de Identidad</li><li data-en="Responsive design">Diseño responsive</li><li data-en="Launch and tweaks">Publicación y ajustes</li><li data-en="Initial support">Soporte inicial</li></ul><a href="#contacto" class="btn" data-en="Get a quote">Cotizar</a></div>
+<div class="card"><h3 data-en="Redesign">Rediseño</h3><p data-en="For websites that need a refresh.">Para sitios que necesitan un refresh.</p><div style="font-size:26px;font-weight:600;margin-top:20px"><span data-en="From CLP $120.000">Desde CLP $120.000</span></div><div class="price-usd" style="font-size:12px;color:#8b8b94;margin-top:4px">≈ US$130</div><ul class="pr"><li data-en="Design audit">Auditoría de diseño</li><li data-en="New interface">Nueva interfaz</li><li data-en="Figma delivery">Entrega en Figma</li></ul><a href="#contacto" class="btn" data-en="Get a quote">Cotizar</a></div>
 </div>
 <p style="text-align:center;color:#8b8b94;font-size:12px;margin:22px 0 0" data-en="Reference prices in CLP; the final quote depends on scope.">Valores referenciales en CLP; el precio final depende del alcance.</p>
 </section>
@@ -377,7 +385,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="cta-block">
 <div class="eb" style="justify-content:flex-start"><i></i><span data-en="Contact">Contacto</span></div>
 <h2 style="margin:16px 0 0;font-size:clamp(64px,13vw,168px);line-height:.95;font-weight:700;letter-spacing:-.05em;color:#f4f4f5" data-en="Let's talk">Contáctame</h2>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:56px 64px;margin-top:72px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px 64px;margin-top:72px">
 <div style="display:grid;gap:32px;align-content:start;font-size:15px;color:#d4d4d8">
 <p style="margin:0;color:#9a9aa3;line-height:1.6;max-width:360px" data-en="Tell me your idea and we'll plan the next step. I reply as soon as possible.">Cuéntame tu idea y armamos el siguiente paso. Respondo lo antes posible.</p>
 <div><div class="cl" data-en="Email">Correo</div><a href="mailto:luis@vejar.me" style="color:#d4d4d8">luis@vejar.me</a></div>
