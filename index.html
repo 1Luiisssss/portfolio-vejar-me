@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Ezrynn">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vejar.me/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://vejar.goatcounter.com; connect-src 'self' https://vejar.goatcounter.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://cdn.ably.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://vejar.goatcounter.com; connect-src 'self' https://vejar.goatcounter.com https://*.ably.net wss://*.ably.net https://*.ably.io wss://*.ably.io https://*.ably-realtime.com wss://*.ably-realtime.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://vejar.me/#business","name":"Ezrynn","alternateName":"Luis Vejar","url":"https://vejar.me/","image":"https://vejar.me/og.jpg","logo":"https://vejar.me/og.jpg","email":"luis@vejar.me","description":"Diseño web, identidad visual e interfaces desde Chillán, Chile.","priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Chillán","addressRegion":"Ñuble","addressCountry":"CL"},"areaServed":["CL","Worldwide"],"sameAs":["https://www.instagram.com/unflaggeddd/"],"founder":{"@type":"Person","name":"Luis Vejar","sameAs":["https://www.instagram.com/unflaggeddd/"]}}
 </script>
@@ -293,6 +293,11 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
   #contacto h2{text-align:center!important;font-size:clamp(42px,12.5vw,168px)!important}
   #contacto .eb{justify-content:center!important}
 }
+
+/* Contador en vivo (Ably Presence) */
+.live-pill{display:none;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 11px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#ffffff}
+.live-pill i{width:7px;height:7px;border-radius:50%;background:#57d977;display:block;animation:livePulse 1.8s infinite}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(87,217,119,.5)}70%{box-shadow:0 0 0 7px rgba(87,217,119,0)}100%{box-shadow:0 0 0 0 rgba(87,217,119,0)}}
 </style>
 
 </head>
@@ -305,7 +310,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <header class="nav"><div class="navin">
 <a class="logo" href="#top" aria-label="Ezrynn, inicio" data-en-aria="Ezrynn, home"><svg class="mark" viewBox="0 0 361 347" aria-hidden="true"><polygon fill="currentColor" points="135,0 134,117 27,78 0,163 111,198 39,294 111,346 179,249 248,346 319,293 249,198 360,161 332,78 225,117 225,0"/></svg><span>Ezrynn</span></a>
 <div class="links"><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#como-trabajo" data-en="How it works">Cómo trabajo</a><a href="#servicios" data-en="Services">Servicios</a><a href="#faq">FAQ</a></div>
-<div style="display:flex;align-items:center;gap:12px"><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
+<div style="display:flex;align-items:center;gap:12px"><span id="liveCount" class="live-pill" title="Personas viendo esta página ahora" data-en-title="People viewing this page right now"><i></i><span id="liveNum">1</span></span><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
 <a href="#contacto" class="btn" style="padding:7px 16px;font-size:13px" data-en="Contact">Contacto</a></div>
 </div></header>
 <main>
@@ -455,11 +460,11 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <h3 id="legal-privacidad-title" data-en="Privacy policy">Política de privacidad</h3>
 <p class="case-sub" data-en="Last updated: December 2026">Última actualización: diciembre de 2026</p>
 <div class="legal-body">
-<h4 data-en="1. Data I collect">1. Datos que recopilo</h4><p data-en="Only data you provide: your name, email and message from the contact form. When you send it, your email client opens a message addressed to me; this site does not store that data on its own server. I also use GoatCounter for aggregate visit analytics (page views and traffic source), with no first-party tracking cookies, and Google Fonts to load the typefaces, which sends technical data such as your IP address to those providers.">Solo los datos que tú entregas: nombre, correo y mensaje del formulario de contacto. Al enviarlo, tu cliente de correo abre un mensaje dirigido a mí; este sitio no almacena esos datos en un servidor propio. Además, uso GoatCounter para medición agregada de visitas (páginas vistas y origen del tráfico), sin cookies de rastreo propias, y Google Fonts para cargar las tipografías, al hacerlo esos proveedores reciben datos técnicos como tu dirección IP.</p>
+<h4 data-en="1. Data I collect">1. Datos que recopilo</h4><p data-en="Only data you provide: your name, email and message from the contact form. When you send it, your email client opens a message addressed to me; this site does not store that data on its own server. I also use GoatCounter for aggregate visit analytics (page views and traffic source), with no first-party tracking cookies, and Google Fonts to load the typefaces, which sends technical data such as your IP address to those providers. With the live counter, Ably also processes your presence connection only to count currently connected visitors.">Solo los datos que tú entregas: nombre, correo y mensaje del formulario de contacto. Al enviarlo, tu cliente de correo abre un mensaje dirigido a mí; este sitio no almacena esos datos en un servidor propio. Además, uso GoatCounter para medición agregada de visitas (páginas vistas y origen del tráfico), sin cookies de rastreo propias, y Google Fonts para cargar las tipografías, al hacerlo esos proveedores reciben datos técnicos como tu dirección IP. Con el contador en vivo, Ably además procesa tu conexión de presencia solo para contar visitantes conectados en ese momento.</p>
 <h4 data-en="2. Why I use them">2. Para qué los uso</h4><p data-en="To answer your inquiry, prepare quotes, provide the contracted services, maintain and improve the site, and understand which content is visited.">Para responder tu consulta, preparar cotizaciones, prestar los servicios contratados, mantener y mejorar el sitio, y entender qué contenidos se visitan.</p>
 <h4 data-en="3. Basis and retention">3. Base y conservación</h4><p data-en="The basis is your consent when submitting the form and the legitimate interest in measuring site use in aggregate. Emails are kept for as long as needed to reply and manage the business relationship; analytics is aggregate and does not identify individuals.">La base es tu consentimiento al enviar el formulario y el interés legítimo en medir el uso del sitio de forma agregada. Los correos se conservan el tiempo necesario para responder y gestionar la relación comercial; la analítica es agregada y no identifica a personas.</p>
 <h4 data-en="4. Your rights">4. Tus derechos</h4><p data-en="You may request access, rectification, cancellation (erasure) or objection regarding your personal data, in accordance with Chilean data protection law. Write to luis@vejar.me describing your request and I will reply within a reasonable timeframe.">Puedes solicitar acceso, rectificación, cancelación (supresión) u oposición sobre tus datos personales, conforme a la ley chilena de protección de datos. Escríbeme a luis@vejar.me indicando tu solicitud y responderé dentro de un plazo razonable.</p>
-<h4 data-en="5. Third parties">5. Terceros</h4><p data-en="I do not sell your personal data. Third parties are involved only when you contact them or use the site: your email provider, WhatsApp or Instagram if you choose those channels, GoatCounter for analytics and Google for fonts, each under their own policies.">No vendo tus datos personales. Solo intervienen terceros cuando tú los contactas o cuando usas el sitio: tu proveedor de correo, WhatsApp o Instagram si eliges esos canales, GoatCounter para analítica y Google para las fuentes, cada uno bajo sus propias políticas.</p>
+<h4 data-en="5. Third parties">5. Terceros</h4><p data-en="I do not sell your personal data. Third parties are involved only when you contact them or use the site: your email provider, WhatsApp or Instagram if you choose those channels, GoatCounter for analytics, Google for fonts and Ably for the live counter, each under their own policies.">No vendo tus datos personales. Solo intervienen terceros cuando tú los contactas o cuando usas el sitio: tu proveedor de correo, WhatsApp o Instagram si eliges esos canales, GoatCounter para analítica, Google para las fuentes y Ably para el contador en vivo, cada uno bajo sus propias políticas.</p>
 <h4 data-en="6. Security and changes">6. Seguridad y cambios</h4><p data-en="I apply reasonable technical measures appropriate for an informational site (HTTPS and providers with security practices), though no internet security is absolute. I may update this policy; the date above shows the current version.">Aplico medidas técnicas razonables acordes a un sitio informativo (HTTPS y proveedores con prácticas de seguridad), sin que exista seguridad absoluta en internet. Puedo actualizar esta política; la fecha de la versión vigente será la indicada arriba.</p>
 </div>
 </div>
@@ -662,6 +667,33 @@ if(cdlg){
   var cta=d.getElementById('case-cta');
   if(cta)cta.addEventListener('click',function(){cdlg.close()});
 }
+})();
+</script>
+
+<script src="https://cdn.ably.io/lib/ably.min-1.js"></script>
+<script>
+(function(){
+  // TU API KEY DE ABLY VA SOLO EN ESTE ARCHIVO (reemplaza el marcador). Nunca la pegues en un chat.
+  var ABLY_KEY = 'Xeuw0w.vBTRYw:J2IWAkQpDI-fcQ1uwuHy5OUNm7jrnqOvkLxrek983W4';
+  if (!window.Ably || !ABLY_KEY || ABLY_KEY.indexOf('PEGA_') === 0) return;
+  var pill = document.getElementById('liveCount');
+  var num = document.getElementById('liveNum');
+  try {
+    var client = new Ably.Realtime({ key: ABLY_KEY, clientId: 'visitor-' + Math.random().toString(36).slice(2, 10) });
+    var channel = client.channels.get('visitors');
+    function refresh(){
+      channel.presence.get(function(err, members){
+        if (!err && members) {
+          pill.style.display = 'inline-flex';
+          num.textContent = members.length;
+        }
+      });
+    }
+    channel.presence.subscribe(refresh);
+    channel.presence.enter();
+    refresh();
+    window.addEventListener('beforeunload', function(){ channel.presence.leave(); });
+  } catch (e) { /* sin conexión: la pill queda oculta */ }
 })();
 </script>
 </body>
