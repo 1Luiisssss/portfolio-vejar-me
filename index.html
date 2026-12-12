@@ -26,7 +26,7 @@
 <script>document.documentElement.className+=' js'</script>
 <noscript><style>#pre{display:none}.hz,.rv,.wi{opacity:1!important;transform:none!important}.js .nav{transform:none}</style></noscript>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=UnifrakturCook:wght@700&family=Oswald:wght@600&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <script data-goatcounter="https://vejar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 body{margin:0;background:#000000}
@@ -286,6 +286,32 @@ details[open] p{animation:fd .4s ease}
 body,body *{font-family:'Inter',system-ui,sans-serif!important}
 #proyectos .tf-name{font-weight:800!important;letter-spacing:-.02em}
 
+/* Proyectos — mural tipográfico (solo #proyectos), una tipografía por proyecto */
+.wall{margin-top:48px;border-top:1px solid rgba(255,255,255,.1)}
+.wall-row{display:grid;grid-template-columns:1.3fr 1fr;gap:0 32px;border-bottom:1px solid rgba(255,255,255,.1)}
+.wall-item{display:block;width:100%;text-align:left;background:none;border:0;color:#ffffff;cursor:pointer;padding:38px 0 30px;font:inherit;transition:opacity .3s}
+.wm{display:block;line-height:1;color:#ffffff;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.wm-nocturne{font-size:clamp(50px,8.4vw,104px);letter-spacing:-.02em}
+.wm-ink{font-size:clamp(38px,5.4vw,66px);line-height:1.2;color:#c4b5fd}
+.wm-ficus{font-size:clamp(52px,7vw,88px);letter-spacing:-.01em;color:#f0e2cc}
+.wm-jorge{font-size:clamp(38px,5.2vw,64px);letter-spacing:.06em;text-transform:uppercase;color:#5eead4;line-height:1.1}
+.wm-astrum{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.04em}
+#proyectos .wm,#proyectos .wm *{font-family:inherit!important}
+#proyectos .wm-nocturne{font-family:'Playfair Display',Georgia,serif!important;font-weight:700}
+#proyectos .wm-ink{font-family:'UnifrakturCook','Old English Text MT',serif!important;font-weight:700}
+#proyectos .wm-ficus{font-family:'Playfair Display',Georgia,serif!important;font-style:italic;font-weight:700}
+#proyectos .wm-jorge{font-family:Oswald,'Arial Narrow',sans-serif!important;font-weight:600}
+#proyectos .wm-astrum{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace!important;font-weight:700}
+#proyectos .wm-mods{font-family:'Space Grotesk',Inter,sans-serif!important;font-weight:700;text-transform:none}
+.wm-astrum b{color:var(--accent);font-weight:700}
+.wm-mods{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.03em;color:#93b4d9}
+.wm-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a9aa3}
+.wm-cta{color:var(--accent);transition:color .2s}
+.wm-desc{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#9a9a94}
+.wall-item:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
+@media(hover:hover){.wall:hover .wall-item:not(:hover){opacity:.4}.wall-item:hover .wm{transform:translateX(10px)}.wall-item:hover .wm-cta{color:#ffffff}}
+@media(max-width:760px){.wall-row{grid-template-columns:1fr}.wall-item{padding:26px 0 22px}.wall-row .wall-item+.wall-item{border-top:1px solid rgba(255,255,255,.1)}}
+
 /* Móvil — precios US$ visibles y título de contacto centrado */
 #servicios .price-usd{font-size:15px!important;font-weight:600;color:#d8d8d2!important}
 #servicios .card:nth-child(2) .price-usd{color:#444440!important}
@@ -358,8 +384,10 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="eb"><i></i><span data-en="Projects">Proyectos</span></div>
 <h2 class="h2" data-en="Selected work">Trabajo seleccionado</h2>
 <p class="lead" data-en="A selection of websites, brands and mods I've worked on.">Una muestra de sitios, marcas y mods en los que he trabajado.</p>
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
-<div class="card"><div class="thumb-simple" style="background:linear-gradient(135deg,#4a1f2f,#0d0d0d)"><span class="tf-cat" data-en="Luxury e-commerce">E-commerce de lujo</span><span class="tf-name tf-serif">Nocturne</span></div><div class="card-foot"><h3>NOCTURNE</h3><p class="tf-desc" data-en="Dark, editorial online store.">Tienda online oscura y editorial.</p><button class="case-btn simple-case" type="button" data-case="nocturne"><span data-en="View case">Ver caso</span><i>→</i></button></div></div><div class="card"><div class="thumb-simple" style="background:linear-gradient(135deg,#2e2450,#0d0d0d)"><span class="tf-cat" data-en="Tattoo studio">Estudio de tatuajes</span><span class="tf-name tf-sans">INKDARK</span></div><div class="card-foot"><h3>INKDARK</h3><p class="tf-desc" data-en="High-contrast neo-noir identity.">Identidad neo-noir de alto contraste.</p><button class="case-btn simple-case" type="button" data-case="inkdark"><span data-en="View case">Ver caso</span><i>→</i></button></div></div><div class="card"><div class="thumb-simple" style="background:linear-gradient(135deg,#4a2f18,#14100c)"><span class="tf-cat" data-en="Restaurant · Chillán">Restaurante · Chillán</span><span class="tf-name tf-serif tf-serif-it"><span style="color:#f0e2cc">Ficus</span></span></div><div class="card-foot"><h3 data-en="Ficus Restaurant">Ficus Restaurante</h3><p class="tf-desc" data-en="Menu and bookings on one page.">Carta y reservas en una página.</p><button class="case-btn simple-case" type="button" data-case="ficus"><span data-en="View case">Ver caso</span><i>→</i></button></div></div><div class="card"><div class="thumb-simple" style="background:linear-gradient(135deg,#123c3a,#0d0d0d)"><span class="tf-cat" data-en="Barbershop · Chillán">Barbería · Chillán</span><span class="tf-name tf-sans">JORGE</span></div><div class="card-foot"><h3>Jorge Barber Shop</h3><p class="tf-desc" data-en="Services and booking by WhatsApp.">Servicios y agenda por WhatsApp.</p><button class="case-btn simple-case" type="button" data-case="jorge"><span data-en="View case">Ver caso</span><i>→</i></button></div></div><div class="card"><div class="thumb-simple" style="background:linear-gradient(135deg,#1d2f45,#0d0d0d)"><span class="tf-cat" data-en="Minecraft community">Comunidad Minecraft</span><span class="tf-name tf-mono"><span style="color:var(--accent)">&gt;_</span>&nbsp;AstrumSMP</span></div><div class="card-foot"><h3>AstrumSMP</h3><p class="tf-desc" data-en="Website and backend for Minecraft.">Sitio y backend para Minecraft.</p><button class="case-btn simple-case" type="button" data-case="astrumsmp"><span data-en="View case">Ver caso</span><i>→</i></button></div></div><div class="card"><div class="thumb-simple" style="background:linear-gradient(135deg,#243043,#0d0d0d)"><span class="tf-cat" data-en="Fabric · Performance">Fabric · Rendimiento</span><span class="tf-name tf-mono">MODS+</span></div><div class="card-foot"><h3 data-en="Minecraft Mods">Mods de Minecraft</h3><p class="tf-desc" data-en="Performance and economy for Fabric.">Rendimiento y economía para Fabric.</p><button class="case-btn simple-case" type="button" data-case="mods"><span data-en="View case">Ver caso</span><i>→</i></button></div></div>
+<div class="wall">
+<div class="wall-row"><button type="button" class="wall-item" data-case="nocturne"><span class="wm wm-nocturne">Nocturne</span><span class="wm-meta"><span data-en="Luxury e-commerce">E-commerce de lujo</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Dark, editorial online store.">Tienda online oscura y editorial.</span></button><button type="button" class="wall-item" data-case="inkdark"><span class="wm wm-ink">Inkdark</span><span class="wm-meta"><span data-en="Tattoo studio">Estudio de tatuajes</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="High-contrast neo-noir identity.">Identidad neo-noir de alto contraste.</span></button></div>
+<div class="wall-row"><button type="button" class="wall-item" data-case="ficus"><span class="wm wm-ficus">Ficus</span><span class="wm-meta"><span data-en="Restaurant · Chillán">Restaurante · Chillán</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Menu and bookings on one page.">Carta y reservas en una página.</span></button><button type="button" class="wall-item" data-case="jorge"><span class="wm wm-jorge">Jorge</span><span class="wm-meta"><span data-en="Barbershop · Chillán">Barbería · Chillán</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Services and booking by WhatsApp.">Servicios y agenda por WhatsApp.</span></button></div>
+<div class="wall-row"><button type="button" class="wall-item" data-case="astrumsmp"><span class="wm wm-astrum"><b>&gt;_</b> AstrumSMP</span><span class="wm-meta"><span data-en="Minecraft community">Comunidad Minecraft</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Website and backend for Minecraft.">Sitio y backend para Minecraft.</span></button><button type="button" class="wall-item" data-case="mods"><span class="wm wm-mods">Mods+</span><span class="wm-meta"><span data-en="Fabric · Performance">Fabric · Rendimiento</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Performance and economy for Fabric.">Rendimiento y economía para Fabric.</span></button></div>
 </div>
 </section>
 
@@ -596,7 +624,7 @@ else{
 }
 
 /* Revelado al hacer scroll */
-var sel='.sec .eb,.sec .h2,.sec .lead,.grid .card,details,.chip,#sobre-mi>div[style*="border-radius:20px"],#contacto>h2,#contacto>div:not(.eb),footer>div';
+var sel='.sec .eb,.sec .h2,.sec .lead,.grid .card,.wall-row,details,.chip,#sobre-mi>div[style*="border-radius:20px"],#contacto>h2,#contacto>div:not(.eb),footer>div';
 var items=[].slice.call(d.querySelectorAll(sel)).filter(function(el){return !el.closest('#hero')});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){
   if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);
