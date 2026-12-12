@@ -184,11 +184,10 @@ details[open] p{animation:fd .4s ease}
 #contacto{border-top:1px solid rgba(255,255,255,.12)}
 
 /* Rediseño según boceto Anatomy — bento, pasos, pricing destacado, FAQ cajas, CTA bloque */
-#sobre-mi .about-grid{display:grid;grid-template-columns:minmax(250px,330px) 1fr;gap:16px 40px;align-items:stretch;margin-top:44px}
-#sobre-mi .portrait{grid-row:span 2;height:auto;aspect-ratio:auto}
-#sobre-mi .portrait img{object-position:35% center}
-#sobre-mi .about-grid>p.lead{grid-column:2;align-self:start}
-#sobre-mi .benefits-row{grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:12px;margin-top:0}
+#sobre-mi .about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch;margin-top:44px}
+#sobre-mi .portrait{grid-row:span 2;height:100%}
+#sobre-mi .about-grid>p.lead{grid-column:span 2;align-self:start}
+#sobre-mi .benefits-row{grid-column:1/-1;margin-top:0}
 #como-trabajo .b-num{font-family:Inter,system-ui,sans-serif;font-size:34px;font-weight:800;letter-spacing:-.03em;color:rgba(255,255,255,.28);display:block;margin-bottom:16px}
 #como-trabajo .benefit{padding:26px}
 #servicios .card:nth-child(2){background:#f4f4f2!important;border-color:#f4f4f2!important;transform:translateY(-10px);box-shadow:0 24px 60px -24px rgba(255,255,255,.25)!important}
@@ -199,17 +198,13 @@ details[open] p{animation:fd .4s ease}
 #servicios .card:nth-child(2) .pr li:before{color:#111111}
 #servicios .card:nth-child(2) .pill{background:#111111;color:#ffffff;border-color:#111111}
 #servicios .card:nth-child(2) .btn{background:#111111;color:#ffffff;border-color:#111111}
-#servicios .card{display:flex;flex-direction:column}
-#servicios .card .pr{margin-bottom:26px}
-#servicios .card .btn{margin-top:auto;align-self:flex-start}
 #faq details{border:1px solid rgba(255,255,255,.12);background:#000000;border-radius:14px;padding:18px 20px;margin-bottom:12px}
 #contacto{padding-top:72px!important;padding-bottom:72px!important}
 .cta-block{background:#000000;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:clamp(26px,5vw,54px)}
 @media(max-width:760px){
   #sobre-mi .about-grid{grid-template-columns:1fr}
-  #sobre-mi .portrait{grid-row:auto;height:auto;aspect-ratio:4/5}
+  #sobre-mi .portrait{grid-row:auto;height:auto}
   #sobre-mi .about-grid>p.lead{grid-column:auto}
-  #sobre-mi .benefits-row{grid-column:auto;grid-row:auto}
   #servicios .card:nth-child(2){transform:none}
 }
 
@@ -294,13 +289,13 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 /* Proyectos — mural tipográfico (solo #proyectos), una tipografía por proyecto */
 .wall{margin-top:48px;border-top:1px solid rgba(255,255,255,.1)}
 .wall-row{display:grid;grid-template-columns:1.3fr 1fr;gap:0 32px;border-bottom:1px solid rgba(255,255,255,.1)}
-.wall-item{display:flex;flex-direction:column;width:100%;text-align:left;background:none;border:0;color:#ffffff;cursor:pointer;padding:38px 0 30px;font:inherit;transition:opacity .3s}
+.wall-item{display:block;width:100%;text-align:left;background:none;border:0;color:#ffffff;cursor:pointer;padding:38px 0 30px;font:inherit;transition:opacity .3s}
 .wm{display:block;line-height:1;color:#ffffff;transition:transform .45s cubic-bezier(.22,1,.36,1)}
-.wm-nocturne{font-size:clamp(46px,7vw,88px);letter-spacing:-.02em}
-.wm-ink{font-size:clamp(36px,5vw,58px);line-height:1.2;color:#b3a1e6}
-.wm-ficus{font-size:clamp(48px,6.4vw,78px);letter-spacing:-.01em;color:#e8d5b5}
-.wm-jorge{font-size:clamp(36px,4.9vw,58px);letter-spacing:.06em;text-transform:uppercase;color:#6fd3c2;line-height:1.1}
-.wm-astrum{font-size:clamp(28px,4vw,46px);letter-spacing:-.04em}
+.wm-nocturne{font-size:clamp(50px,8.4vw,104px);letter-spacing:-.02em}
+.wm-ink{font-size:clamp(38px,5.4vw,66px);line-height:1.2;color:#c4b5fd}
+.wm-ficus{font-size:clamp(52px,7vw,88px);letter-spacing:-.01em;color:#f0e2cc}
+.wm-jorge{font-size:clamp(38px,5.2vw,64px);letter-spacing:.06em;text-transform:uppercase;color:#5eead4;line-height:1.1}
+.wm-astrum{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.04em}
 #proyectos .wm,#proyectos .wm *{font-family:inherit!important}
 #proyectos .wm-nocturne{font-family:'Playfair Display',Georgia,serif!important;font-weight:700}
 #proyectos .wm-ink{font-family:'UnifrakturCook','Old English Text MT',serif!important;font-weight:700}
@@ -309,27 +304,22 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 #proyectos .wm-astrum{font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace!important;font-weight:700}
 #proyectos .wm-mods{font-family:'Space Grotesk',Inter,sans-serif!important;font-weight:700;text-transform:none}
 .wm-astrum b{color:var(--accent);font-weight:700}
-.wm-mods{font-size:clamp(36px,5.2vw,60px);letter-spacing:-.03em;color:#8aa8c8}
-.wm-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:auto;padding-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a9aa3}
+.wm-mods{font-size:clamp(40px,5.6vw,68px);letter-spacing:-.03em;color:#93b4d9}
+.wm-meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#9a9aa3}
 .wm-cta{color:var(--accent);transition:color .2s}
-.wm-desc{display:block;margin-top:8px;min-height:42px;font-size:14px;line-height:1.5;color:#9a9a94}
+.wm-desc{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#9a9a94}
 .wall-item:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:6px}
-@media(hover:hover){.wall:hover .wall-item:not(:hover){opacity:.55}.wall-item:hover .wm{transform:translateX(6px)}.wall-item:hover .wm-cta{color:#ffffff}}
+@media(hover:hover){.wall:hover .wall-item:not(:hover){opacity:.4}.wall-item:hover .wm{transform:translateX(10px)}.wall-item:hover .wm-cta{color:#ffffff}}
 @media(max-width:760px){.wall-row{grid-template-columns:1fr}.wall-item{padding:26px 0 22px}.wall-row .wall-item+.wall-item{border-top:1px solid rgba(255,255,255,.1)}}
 
 /* Móvil — precios US$ visibles y título de contacto centrado */
 #servicios .price-usd{font-size:15px!important;font-weight:600;color:#d8d8d2!important}
 #servicios .card:nth-child(2) .price-usd{color:#444440!important}
 @media(max-width:760px){
-  #contacto h2{text-align:center!important;font-size:clamp(42px,12.5vw,84px)!important}
+  #contacto h2{text-align:center!important;font-size:clamp(42px,12.5vw,168px)!important}
   #contacto .eb{justify-content:center!important}
 }
 
-#contacto .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px 64px;margin-top:56px;align-items:start}
-#contacto .contact-form{border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px;background:rgba(255,255,255,.02)}
-#contacto .contact-direct a{text-decoration:none}
-#contacto .contact-direct a:hover{color:#ff4d6d!important}
-@media(max-width:900px){#contacto .contact-grid{grid-template-columns:1fr}}
 /* Contador en vivo (Ably Presence) */
 .live-pill{display:none;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 11px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#ffffff}
 .live-pill i{width:7px;height:7px;border-radius:50%;background:#57d977;display:block;animation:livePulse 1.8s infinite}
@@ -361,8 +351,6 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 .live-wrap.open .live-popup{pointer-events:auto}
 .live-globebox{position:relative;display:block;width:min(340px,100%);margin:6px auto 0}
 #liveArcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.live-pill #liveNum{letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-@media(max-width:1020px){#liveNum{display:none}}
 #liveGlobe{width:100%!important;height:auto!important;touch-action:none;cursor:grab}
 #liveGlobe:active{cursor:grabbing}
 </style>
@@ -377,7 +365,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <header class="nav"><div class="navin">
 <a class="logo" href="#top" aria-label="Ezrynn, inicio" data-en-aria="Ezrynn, home"><svg class="mark" viewBox="0 0 361 347" aria-hidden="true"><polygon fill="currentColor" points="135,0 134,117 27,78 0,163 111,198 39,294 111,346 179,249 248,346 319,293 249,198 360,161 332,78 225,117 225,0"/></svg><span>Ezrynn</span></a>
 <div class="links"><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#como-trabajo" data-en="How it works">Cómo trabajo</a><a href="#servicios" data-en="Services">Servicios</a><a href="#faq">FAQ</a></div>
-<div style="display:flex;align-items:center;gap:12px"><span class="live-wrap" id="liveWrap"><button id="liveCount" class="live-pill" type="button" aria-haspopup="true" aria-expanded="false" title="Personas viendo esta página ahora"><i></i><span id="liveNum" data-en="Live">En vivo</span></button><span class="live-popup" id="livePopup" role="tooltip"><span class="live-pop-head"><span class="live-pop-title"><i class="live-dotpulse"></i><span data-en="Connected visitors">Visitantes conectados</span></span><b id="livePopNum">0</b></span><span class="live-pop-sub" data-en="Viewing from around the world right now">Mirando desde algún lugar del mundo ahora</span><span class="live-globebox"><canvas id="liveGlobe" width="680" height="480" style="width:100%;height:auto;display:block;cursor:grab;touch-action:none"></canvas><canvas id="liveArcs" width="680" height="480" aria-hidden="true"></canvas></span><span class="live-pop-list" id="livePopList"></span></span></span><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
+<div style="display:flex;align-items:center;gap:12px"><span class="live-wrap" id="liveWrap"><button id="liveCount" class="live-pill" type="button" aria-haspopup="true" aria-expanded="false" title="Personas viendo esta página ahora"><i></i><span id="liveNum">1</span></button><span class="live-popup" id="livePopup" role="tooltip"><span class="live-pop-head"><span class="live-pop-title"><i class="live-dotpulse"></i><span data-en="Connected visitors">Visitantes conectados</span></span><b id="livePopNum">0</b></span><span class="live-pop-sub" data-en="Viewing from around the world right now">Mirando desde algún lugar del mundo ahora</span><span class="live-globebox"><canvas id="liveGlobe" width="680" height="480" style="width:100%;height:auto;display:block;cursor:grab;touch-action:none"></canvas><canvas id="liveArcs" width="680" height="480" aria-hidden="true"></canvas></span><span class="live-pop-list" id="livePopList"></span></span></span><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
 <a href="#contacto" class="btn" style="padding:7px 16px;font-size:13px" data-en="Contact">Contacto</a></div>
 </div></header>
 <main>
@@ -399,7 +387,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <h2 class="h2" data-en="Selected work">Trabajo seleccionado</h2>
 <p class="lead" data-en="A selection of websites, brands and mods I've worked on.">Una muestra de sitios, marcas y mods en los que he trabajado.</p>
 <div class="wall">
-<div class="wall-row"><button type="button" class="wall-item" data-case="nocturne"><span class="wm wm-nocturne">Nocturne</span><span class="wm-meta"><span data-en="Luxury e-commerce">E-commerce de lujo</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Dark, editorial online store.">Tienda online oscura y editorial.</span></button><button type="button" class="wall-item" data-case="inkdark"><span class="wm wm-ink">inkdark</span><span class="wm-meta"><span data-en="Tattoo studio">Estudio de tatuajes</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="High-contrast neo-noir identity.">Identidad neo-noir de alto contraste.</span></button></div>
+<div class="wall-row"><button type="button" class="wall-item" data-case="nocturne"><span class="wm wm-nocturne">Nocturne</span><span class="wm-meta"><span data-en="Luxury e-commerce">E-commerce de lujo</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Dark, editorial online store.">Tienda online oscura y editorial.</span></button><button type="button" class="wall-item" data-case="inkdark"><span class="wm wm-ink">Inkdark</span><span class="wm-meta"><span data-en="Tattoo studio">Estudio de tatuajes</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="High-contrast neo-noir identity.">Identidad neo-noir de alto contraste.</span></button></div>
 <div class="wall-row"><button type="button" class="wall-item" data-case="ficus"><span class="wm wm-ficus">Ficus</span><span class="wm-meta"><span data-en="Restaurant · Chillán">Restaurante · Chillán</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Menu and bookings on one page.">Carta y reservas en una página.</span></button><button type="button" class="wall-item" data-case="jorge"><span class="wm wm-jorge">Jorge</span><span class="wm-meta"><span data-en="Barbershop · Chillán">Barbería · Chillán</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Services and booking by WhatsApp.">Servicios y agenda por WhatsApp.</span></button></div>
 <div class="wall-row"><button type="button" class="wall-item" data-case="astrumsmp"><span class="wm wm-astrum"><b>&gt;_</b> AstrumSMP</span><span class="wm-meta"><span data-en="Minecraft community">Comunidad Minecraft</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Website and backend for Minecraft.">Sitio y backend para Minecraft.</span></button><button type="button" class="wall-item" data-case="mods"><span class="wm wm-mods">Mods+</span><span class="wm-meta"><span data-en="Fabric · Performance">Fabric · Rendimiento</span><span class="wm-cta"><span data-en="View case">Ver caso</span> →</span></span><span class="wm-desc" data-en="Performance and economy for Fabric.">Rendimiento y economía para Fabric.</span></button></div>
 </div>
@@ -415,7 +403,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <img src="img/luis.jpg" alt="Luis Vejar, diseñador web" data-en-alt="Luis Vejar, web designer" width="800" height="1000" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
 <figcaption>Luis Vejar · Chillán, Chile</figcaption>
 </figure>
-<p class="lead" style="text-align:left;margin:0;max-width:none" data-en-html="I'm Luis Vejar, a digital designer from Chillán. I study Digital Design and sign my work as Ezrynn. I design identities and websites for brands that want to look professional: clear hierarchy, concise copy and clean code. I previously ran <a href='https://zenithstudio.qzz.io' target='_blank' rel='noopener' style='color:#ffffff;text-decoration:underline'>AstrumSMP</a>, a Minecraft server — that's where I learned to care about detail.<br><span style='display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84'>Chillán · Working online · Replies in under 24 h</span>">Soy Luis Vejar, diseñador digital de Chillán. Estudio Diseño Digital y firmo como Ezrynn. Diseño identidades y sitios para marcas que quieren verse profesionales: jerarquía clara, texto justo y código limpio. Antes administré <a href="https://zenithstudio.qzz.io" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline">AstrumSMP</a>, un servidor de Minecraft — ahí aprendí a cuidar el detalle.<br><span style="display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84">Chillán · Trabajo online · Respondo en menos de 24 h</span></p>
+<p class="lead" style="text-align:left;margin:0;max-width:none" data-en-html="I'm Luis Vejar, a digital designer from Chillán. I study Digital Design and sign my work as Ezrynn. I design identities and websites for brands that want to look professional and work better: clear hierarchy, concise copy and a clean implementation. I come from running <a href='https://zenithstudio.qzz.io' target='_blank' rel='noopener' style='color:#ffffff;text-decoration:underline'>AstrumSMP</a>, a Minecraft server with its community and roadmap; that's where I learned to care about detail, performance and copy.">Soy Luis Vejar, diseñador digital de Chillán. Estudio Diseño Digital y firmo como Ezrynn. Diseño identidades y sitios para marcas que quieren verse profesionales y funcionar mejor: jerarquía clara, texto justo y una implementación limpia. Vengo de administrar <a href="https://zenithstudio.qzz.io" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline">AstrumSMP</a>, un servidor de Minecraft con su comunidad y su roadmap; ahí aprendí a cuidar el detalle, el rendimiento y los textos.</p>
 
 <div class="benefits-row">
 <div class="benefit"><span class="b-num">01</span><h3 data-en="Clear hierarchy">Jerarquía clara</h3><p data-en="Content is arranged to be understood at first glance.">El contenido se ordena para que se entienda a la primera.</p></div>
@@ -458,16 +446,16 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <section class="sec" id="contacto" style="padding-bottom:96px;background:radial-gradient(ellipse 60% 55% at 50% 100%,rgba(255,255,255,.35),transparent 75%)">
 <div class="cta-block">
 <div class="eb" style="justify-content:flex-start"><i></i><span data-en="Contact">Contacto</span></div>
-<h2 style="margin:16px 0 0;font-size:clamp(52px,8vw,92px);line-height:.95;font-weight:700;letter-spacing:-.05em;color:#f4f4f5" data-en="Let's talk">Contáctame</h2>
-<div class="contact-grid">
-<div class="contact-direct" style="display:grid;gap:32px;align-content:start;font-size:15px;color:#d4d4d8">
+<h2 style="margin:16px 0 0;font-size:clamp(64px,13vw,168px);line-height:.95;font-weight:700;letter-spacing:-.05em;color:#f4f4f5" data-en="Let's talk">Contáctame</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px 64px;margin-top:72px">
+<div style="display:grid;gap:32px;align-content:start;font-size:15px;color:#d4d4d8">
 <p style="margin:0;color:#9a9aa3;line-height:1.6;max-width:360px" data-en="Tell me your idea and we'll plan the next step. I reply as soon as possible.">Cuéntame tu idea y armamos el siguiente paso. Respondo lo antes posible.</p>
-<div><div class="cl" data-en="Email">Correo</div><a href="mailto:luis@vejar.me" style="color:#d4d4d8">luis@vejar.me <span aria-hidden="true">↗</span></a></div>
+<div><div class="cl" data-en="Email">Correo</div><a href="mailto:luis@vejar.me" style="color:#d4d4d8">luis@vejar.me</a></div>
 
 <div><div class="cl" data-en="Location">Ubicación</div><span data-en="Chillán, Chile · Working online">Chillán, Chile · Trabajo en línea</span></div>
-<div><div class="cl">Instagram</div><a href="https://www.instagram.com/unflaggeddd/" style="color:#d4d4d8">@unflaggeddd <span aria-hidden="true">↗</span></a></div>
+<div><div class="cl">Instagram</div><a href="https://www.instagram.com/unflaggeddd/" style="color:#d4d4d8">@unflaggeddd</a></div>
 </div>
-<div class="contact-form" style="display:grid;gap:28px">
+<div style="display:grid;gap:28px">
 <div><div class="cl" style="color:#f4f4f5;font-size:14px;margin-bottom:12px" data-en="Name (required)">Nombre (obligatorio)</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
 <label class="cl"><span data-en="Name">Nombre</span><input class="ci" type="text"></label>
@@ -488,7 +476,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="fc"><b data-en="Browse">Navegar</b><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#servicios" data-en="Services">Servicios</a></div>
 <div class="fc"><b data-en="Social">Redes</b><a href="https://www.instagram.com/unflaggeddd/">Instagram</a></div><div class="fc"><b data-en="Legal">Legal</b><button class="legal-link" type="button" data-legal="legal-aviso" data-en="Legal notice">Aviso legal</button><button class="legal-link" type="button" data-legal="legal-privacidad" data-en="Privacy">Privacidad</button></div>
 </div>
-<div style="max-width:1120px;margin:0 auto;padding:0 24px 30px;text-align:center"><div style="width:min(700px,94%);aspect-ratio:23/7;margin:0 auto;overflow:hidden"><img src="img/ezrynn-hero.webp" alt="Ezrynn" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center"></div></div></footer>
+<div aria-label="Ezrynn" style="max-width:1120px;margin:0 auto;padding:0 24px 24px;overflow:hidden;text-align:center;font-size:clamp(60px,15vw,200px);line-height:1.14;font-weight:700;letter-spacing:-.045em;background:linear-gradient(180deg,#f4f4f5 15%,rgba(244,244,245,.3));-webkit-background-clip:text;background-clip:text;color:transparent">Ezrynn</div></footer>
 
 </div>
 
@@ -928,6 +916,7 @@ if(cdlg){
     channel.presence.get().then(function(members){
       if (!members) return;
       pill.style.display = 'inline-flex';
+      num.textContent = members.length;
       if (popNum) popNum.textContent = members.length;
       var counts = {};
       members.forEach(function(mb){
