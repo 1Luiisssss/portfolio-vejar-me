@@ -329,11 +329,11 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 .live-wrap{position:relative;display:inline-flex}
 .live-pill{background:transparent;font-family:ui-monospace,Menlo,Consolas,monospace}
 .live-popup{position:absolute;top:calc(100% + 10px);right:0;width:292px;background:#0d0d0d;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px 12px;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .25s,transform .25s;z-index:60;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
-.live-wrap:hover .live-popup,.live-wrap:focus-within .live-popup,.live-wrap.open .live-popup{opacity:1;transform:none}
+.live-wrap.open .live-popup{opacity:1;transform:none}
 .live-pop-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d8d8d2}
 .live-pop-head b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent,#ff4d6d)}
 .live-pop-list{display:block;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.14em;color:#8a8a84;margin-top:8px;min-height:14px}
-@media(max-width:640px){.live-popup{right:auto;left:50%;transform:translate(-50%,6px)}.live-wrap:hover .live-popup,.live-wrap:focus-within .live-popup,.live-wrap.open .live-popup{transform:translate(-50%,0)}}
+@media(max-width:640px){.live-popup{right:auto;left:50%;transform:translate(-50%,6px)}.live-wrap.open .live-popup{transform:translate(-50%,0)}}
 
 /* Globo 3D — cuadro en vivo (solo #livePopup) */
 .live-popup{width:min(372px,94vw);padding:16px 18px 14px;border-radius:20px;background:rgba(10,10,10,.94);backdrop-filter:blur(12px)}
@@ -348,8 +348,10 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 #liveGlobe:active{cursor:grabbing}
 
 /* Globo arrastrable: el cuadro abierto recibe el mouse/toque */
-.live-wrap:hover .live-popup,.live-wrap:focus-within .live-popup,.live-wrap.open .live-popup{pointer-events:auto}
-#liveGlobe{touch-action:none;cursor:grab}
+.live-wrap.open .live-popup{pointer-events:auto}
+.live-globebox{position:relative;display:block;width:min(340px,100%);margin:6px auto 0}
+#liveArcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#liveGlobe{width:100%!important;height:auto!important;touch-action:none;cursor:grab}
 #liveGlobe:active{cursor:grabbing}
 </style>
 
@@ -363,7 +365,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <header class="nav"><div class="navin">
 <a class="logo" href="#top" aria-label="Ezrynn, inicio" data-en-aria="Ezrynn, home"><svg class="mark" viewBox="0 0 361 347" aria-hidden="true"><polygon fill="currentColor" points="135,0 134,117 27,78 0,163 111,198 39,294 111,346 179,249 248,346 319,293 249,198 360,161 332,78 225,117 225,0"/></svg><span>Ezrynn</span></a>
 <div class="links"><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#como-trabajo" data-en="How it works">Cómo trabajo</a><a href="#servicios" data-en="Services">Servicios</a><a href="#faq">FAQ</a></div>
-<div style="display:flex;align-items:center;gap:12px"><span class="live-wrap" id="liveWrap"><button id="liveCount" class="live-pill" type="button" aria-haspopup="true" aria-expanded="false" title="Personas viendo esta página ahora"><i></i><span id="liveNum">1</span></button><span class="live-popup" id="livePopup" role="tooltip"><span class="live-pop-head"><span class="live-pop-title"><i class="live-dotpulse"></i><span data-en="Connected visitors">Visitantes conectados</span></span><b id="livePopNum">0</b></span><span class="live-pop-sub" data-en="Viewing from around the world right now">Mirando desde algún lugar del mundo ahora</span><canvas id="liveGlobe" width="680" height="480" style="width:min(340px,100%);height:auto;display:block;margin:6px auto 0;cursor:grab;touch-action:none"></canvas><span class="live-pop-list" id="livePopList"></span></span></span><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
+<div style="display:flex;align-items:center;gap:12px"><span class="live-wrap" id="liveWrap"><button id="liveCount" class="live-pill" type="button" aria-haspopup="true" aria-expanded="false" title="Personas viendo esta página ahora"><i></i><span id="liveNum">1</span></button><span class="live-popup" id="livePopup" role="tooltip"><span class="live-pop-head"><span class="live-pop-title"><i class="live-dotpulse"></i><span data-en="Connected visitors">Visitantes conectados</span></span><b id="livePopNum">0</b></span><span class="live-pop-sub" data-en="Viewing from around the world right now">Mirando desde algún lugar del mundo ahora</span><span class="live-globebox"><canvas id="liveGlobe" width="680" height="480" style="width:100%;height:auto;display:block;cursor:grab;touch-action:none"></canvas><canvas id="liveArcs" width="680" height="480" aria-hidden="true"></canvas></span><span class="live-pop-list" id="livePopList"></span></span></span><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
 <a href="#contacto" class="btn" style="padding:7px 16px;font-size:13px" data-en="Contact">Contacto</a></div>
 </div></header>
 <main>
@@ -736,206 +738,178 @@ if(cdlg){
   var popList = document.getElementById('livePopList');
   var wrap = document.getElementById('liveWrap');
   var canvas = document.getElementById('liveGlobe');
-  var ctx = canvas.getContext('2d');
+  var actx = document.getElementById('liveArcs').getContext('2d');
   var CENTROIDS = {"CL":[-33.4,-70.7],"AR":[-38.4,-63.6],"BR":[-14.2,-51.9],"MX":[23.6,-102.6],"CO":[4.6,-74.1],"PE":[-9.2,-75.0],"VE":[6.4,-66.6],"EC":[-1.8,-78.2],"BO":[-16.3,-63.6],"PY":[-23.4,-58.4],"UY":[-32.5,-55.8],"US":[39.8,-98.6],"CA":[56.1,-106.3],"ES":[40.2,-3.6],"PT":[39.6,-8.0],"FR":[46.6,2.5],"DE":[51.1,10.4],"IT":[41.9,12.6],"GB":[54.0,-2.5],"IE":[53.4,-8.2],"NL":[52.2,5.3],"BE":[50.6,4.6],"CH":[46.8,8.2],"AT":[47.6,14.1],"PL":[51.9,19.4],"SE":[60.2,18.6],"NO":[60.5,8.5],"DK":[56.0,10.0],"FI":[61.9,25.7],"RU":[61.5,105.3],"UA":[48.4,31.2],"RO":[45.9,25.0],"GR":[39.1,21.8],"TR":[38.9,35.2],"IL":[31.0,34.9],"AE":[24.2,54.3],"SA":[24.6,46.7],"IN":[21.1,78.4],"CN":[35.0,104.2],"JP":[36.2,138.3],"KR":[36.5,127.9],"TW":[23.7,121.0],"SG":[1.35,103.8],"TH":[15.9,101.0],"VN":[14.1,108.3],"ID":[-2.2,118.0],"PH":[12.9,121.8],"AU":[-25.3,133.8],"NZ":[-41.8,172.8],"ZA":[-29.0,24.7],"EG":[26.8,30.8],"NG":[9.1,8.7],"KE":[0.0,37.9],"MA":[31.8,-6.0],"GT":[15.5,-90.3],"CU":[21.5,-77.8],"DO":[18.7,-70.2],"PA":[8.7,-80.8],"CR":[9.7,-84.1],"SV":[13.8,-88.9],"HN":[15.2,-86.2],"NI":[12.9,-85.2],"JM":[18.1,-77.3],"IS":[65.0,-18.7],"CZ":[49.8,15.5],"SK":[48.7,19.7],"HU":[47.2,19.5],"HR":[45.3,16.4],"RS":[44.0,20.8],"BG":[42.7,25.5],"EE":[58.8,25.0],"LV":[56.9,24.6],"LT":[55.7,23.9]};
   var livePoints = [];
-  var angle = 0, rafId = null, pinned = false;
+  var pinned = false;
+  var phi = 0, theta = 0.2, drag = null, inertia = 0, lastDX = 0, lastDT = 0;
+  var cobeGlobe = null, cobeLoading = false, cobePlaying = false;
 
-  var landPoints = [], landReady = false, tilt = 16, drag = null, inertia = 0, lastDX = 0, lastDT = 0;
-  var stars = [];
-  for (var si = 0; si < 70; si++) stars.push([Math.random(), Math.random(), Math.random() * 1.6 + 0.4]);
-  (function loadLand(){
-    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/land-110m.json')
-      .then(function(r){ return r.json(); })
-      .then(function(topo){
-        var tr = topo.transform, arcs = topo.arcs;
-        function decArc(idx){
-          var arc = arcs[idx < 0 ? ~idx : idx], out = [], x = 0, y = 0;
-          arc.forEach(function(pt){ x += pt[0]; y += pt[1]; out.push([x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]]); });
-          if (idx < 0) out.reverse();
-          return out;
-        }
-        function ring(idxs){
-          var pts = [];
-          idxs.forEach(function(ai){ var a = decArc(ai); pts = pts.concat(pts.length ? a.slice(1) : a); });
-          return pts;
-        }
-        var polys = [];
-        topo.objects.land.geometries.forEach(function(g){
-          var list = g.type === 'Polygon' ? [g.arcs] : g.arcs;
-          list.forEach(function(poly){ polys.push(poly.map(ring)); });
-        });
-        function inside(lon, lat){
-          for (var pi = 0; pi < polys.length; pi++) {
-            var poly = polys[pi], on = false;
-            for (var ri = 0; ri < poly.length; ri++) {
-              var ringPts = poly[ri], hit = false;
-              for (var i = 0, j = ringPts.length - 1; i < ringPts.length; j = i++) {
-                var xi = ringPts[i][0], yi = ringPts[i][1], xj = ringPts[j][0], yj = ringPts[j][1];
-                if (((yi > lat) !== (yj > lat)) && (lon < (xj - xi) * (lat - yi) / (yj - yi) + xi)) hit = !hit;
-              }
-              if (ri === 0) { if (hit) on = true; }
-              else if (hit) on = false;
-            }
-            if (on) return true;
-          }
-          return false;
-        }
-        for (var lat = -58; lat <= 84; lat += 2.2) {
-          for (var lon = -180; lon < 180; lon += 2.2) {
-            if (inside(lon, lat)) landPoints.push([lat, lon]);
-          }
-        }
-        landReady = true;
-      })
-      .catch(function(){});
-  })();
-  function project(lat, lon){
-    var latR = lat * Math.PI / 180;
-    var lonR = (lon + angle) * Math.PI / 180;
-    var tiltR = tilt * Math.PI / 180;
-    var x1 = Math.cos(latR) * Math.sin(lonR);
-    var y1 = Math.sin(latR);
-    var z1 = Math.cos(latR) * Math.cos(lonR);
-    var y2 = y1 * Math.cos(tiltR) - z1 * Math.sin(tiltR);
-    var z2 = y1 * Math.sin(tiltR) + z1 * Math.cos(tiltR);
-    return [x1, y2, z2];
+  function buildMarkers(){
+    var out = [];
+    livePoints.forEach(function(pt){
+      if (pt.code === 'CL') return;
+      out.push({ location: [pt.lat, pt.lon], size: 0.045 + Math.min(pt.count, 6) * 0.012, color: [1, 0.32, 0.45] });
+    });
+    out.push({ location: [-33.4, -70.7], size: 0.085, color: [1, 1, 1] });
+    return out;
   }
-  function drawGlobe(){
-    var W = canvas.width, H = canvas.height, cx = W / 2, cy = H / 2, R = Math.min(W, H) * 0.42;
-    ctx.clearRect(0, 0, W, H);
-    // estrellas
-    ctx.fillStyle = 'rgba(255,255,255,0.5)';
-    stars.forEach(function(s){
-      var x = s[0] * W, y = s[1] * H;
-      var dx = x - cx, dy = y - cy;
-      if (dx * dx + dy * dy > (R * 1.18) * (R * 1.18)) { ctx.globalAlpha = 0.35; ctx.beginPath(); ctx.arc(x, y, s[2], 0, Math.PI * 2); ctx.fill(); }
-    });
-    ctx.globalAlpha = 1;
-    // atmósfera
-    var halo = ctx.createRadialGradient(cx, cy, R * 0.72, cx, cy, R * 1.28);
-    halo.addColorStop(0, 'rgba(255,77,109,0)');
-    halo.addColorStop(0.85, 'rgba(255,77,109,0.10)');
-    halo.addColorStop(1, 'rgba(255,77,109,0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2); ctx.fill();
-    // esfera
-    var sg = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.5, R * 0.1, cx, cy, R);
-    sg.addColorStop(0, '#1b2536'); sg.addColorStop(0.55, '#0d131d'); sg.addColorStop(1, '#05070a');
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = sg; ctx.fill();
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
-    // graticule
-    ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 1;
-    for (var k = 0; k < 12; k++) {
-      var lon0 = -180 + k * 30;
-      ctx.beginPath();
-      var pen = false;
-      for (var lat = -84; lat <= 84; lat += 6) {
-        var pr = project(lat, lon0);
-        var px = cx + pr[0] * R, py = cy - pr[1] * R;
-        if (pr[2] > 0) { if (!pen) { ctx.moveTo(px, py); pen = true; } else ctx.lineTo(px, py); }
-        else pen = false;
-      }
-      ctx.stroke();
-    }
-    [-60, -30, 0, 30, 60].forEach(function(lat){
-      ctx.beginPath();
-      var pen2 = false;
-      for (var lon = -180; lon <= 180; lon += 6) {
-        var pr2 = project(lat, lon);
-        var px2 = cx + pr2[0] * R, py2 = cy - pr2[1] * R;
-        if (pr2[2] > 0) { if (!pen2) { ctx.moveTo(px2, py2); pen2 = true; } else ctx.lineTo(px2, py2); }
-        else pen2 = false;
-      }
-      ctx.stroke();
-    });
-    // tierra punteada
-    if (landReady) {
-      ctx.fillStyle = 'rgba(214,224,255,0.55)';
-      for (var li = 0; li < landPoints.length; li++) {
-        var lp = project(landPoints[li][0], landPoints[li][1]);
-        if (lp[2] <= 0.02) continue;
-        ctx.beginPath(); ctx.arc(cx + lp[0] * R, cy - lp[1] * R, 1.3 + lp[2] * 1.5, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    // arcos visitante -> Chile
-    var home = project(-33.4, -70.7);
-    livePoints.forEach(function(p){
-      var vp = project(p.lat, p.lon);
-      if (vp[2] <= 0.05 || home[2] <= 0.05) return;
-      var x1 = cx + vp[0] * R, y1 = cy - vp[1] * R;
-      var x2 = cx + home[0] * R, y2 = cy - home[1] * R;
-      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      var dx = mx - cx, dy = my - cy, d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var lift = 1 + 0.38 * (d / R);
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.quadraticCurveTo(cx + dx * lift, cy + dy * lift, x2, y2);
-      ctx.strokeStyle = 'rgba(255,77,109,0.45)'; ctx.lineWidth = 1.6; ctx.stroke();
-    });
-    ctx.restore();
-    // marcadores
+  // Misma rotacion que el shader de Cobe: devuelve el vector en espacio de pantalla (x,y,z)
+  function projectCobe(lat, lon, ph, th){
+    var c = lat * Math.PI / 180, a = lon * Math.PI / 180 - Math.PI;
+    var t = Math.cos(c);
+    var P0 = -t * Math.cos(a), P1 = Math.sin(c), P2 = t * Math.sin(a);
+    var cp = Math.cos(ph), sp = Math.sin(ph), ct = Math.cos(th), st = Math.sin(th);
+    var ux = cp * P0 + sp * P2;
+    var uy = sp * st * P0 + ct * P1 - st * cp * P2;
+    var uz = -sp * ct * P0 + st * P1 + ct * cp * P2;
+    return [ux, uy, uz];
+  }
+  function toXY(u){
+    return [((0.92 * u[0] * (480 / 680)) + 1) * 340, (1 - 0.92 * u[1]) * 240];
+  }
+  function drawArcs(){
+    if (!actx) return;
+    actx.clearRect(0, 0, 680, 480);
+    var homeU = projectCobe(-33.4, -70.7, phi, theta);
+    if (homeU[2] <= 0.08) return;
+    var hp = toXY(homeU);
     var now = performance.now();
-    livePoints.forEach(function(p){
-      var vp = project(p.lat, p.lon);
-      if (vp[2] <= 0.05) return;
-      var px = cx + vp[0] * R, py = cy - vp[1] * R;
-      var pulse = 1 + 0.18 * Math.sin(now / 350 + p.lon);
-      var r = (5 + Math.sqrt(p.count) * 2.6) * pulse * (0.55 + vp[2] * 0.45);
-      ctx.beginPath(); ctx.arc(px, py, r * 2.1, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255,77,109,0.22)'; ctx.fill();
-      ctx.beginPath(); ctx.arc(px, py, r, 0, Math.PI * 2);
-      ctx.fillStyle = '#ff4d6d'; ctx.fill();
-      ctx.beginPath(); ctx.arc(px, py, r * 0.42, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff'; ctx.fill();
-      if (p.count > 1) {
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 17px ui-monospace,monospace';
-        ctx.textAlign = 'left'; ctx.fillText(String(p.count), px + r + 5, py + 5);
-      }
+    livePoints.forEach(function(pt){
+      if (pt.code === 'CL') return;
+      var u = projectCobe(pt.lat, pt.lon, phi, theta);
+      if (u[2] <= 0.08) return;
+      var sp2 = toXY(u);
+      var x1 = sp2[0], y1 = sp2[1], x2 = hp[0], y2 = hp[1];
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      var dx = mx - 340, dy = my - 240, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      var lift = 1 + 0.34 * (d / 221);
+      var cpx = 340 + dx * lift, cpy = 240 + dy * lift;
+      var grad = actx.createLinearGradient(x1, y1, x2, y2);
+      grad.addColorStop(0, 'rgba(255,110,145,0.75)');
+      grad.addColorStop(1, 'rgba(255,255,255,0.55)');
+      actx.beginPath(); actx.moveTo(x1, y1); actx.quadraticCurveTo(cpx, cpy, x2, y2);
+      actx.strokeStyle = grad; actx.lineWidth = 2.2; actx.stroke();
+      var tt = ((now / 1600) + (pt.lon + 180) / 360) % 1; if (tt < 0) tt += 1;
+      var qx = (1 - tt) * (1 - tt) * x1 + 2 * (1 - tt) * tt * cpx + tt * tt * x2;
+      var qy = (1 - tt) * (1 - tt) * y1 + 2 * (1 - tt) * tt * cpy + tt * tt * y2;
+      actx.beginPath(); actx.arc(qx, qy, 5, 0, Math.PI * 2); actx.fillStyle = 'rgba(255,110,145,0.35)'; actx.fill();
+      actx.beginPath(); actx.arc(qx, qy, 2.6, 0, Math.PI * 2); actx.fillStyle = '#ffffff'; actx.fill();
     });
-    // marcador Chile (casa)
-    if (home[2] > 0.05) {
-      var hx = cx + home[0] * R, hy = cy - home[1] * R;
-      ctx.beginPath(); ctx.arc(hx, hy, 9, 0, Math.PI * 2);
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 2; ctx.stroke();
-      ctx.beginPath(); ctx.arc(hx, hy, 3.2, 0, Math.PI * 2);
-      ctx.fillStyle = '#ffffff'; ctx.fill();
-    }
-    // borde
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1.5; ctx.stroke();
-    if (!drag) { angle = (angle + 0.14 + inertia) % 360; inertia *= 0.95; if (Math.abs(inertia) < 0.01) inertia = 0; }
-    rafId = requestAnimationFrame(drawGlobe);
   }
   canvas.addEventListener('pointerdown', function(e){
-    drag = { x: e.clientX, y: e.clientY, angle: angle, tilt: tilt };
+    drag = { x: e.clientX, y: e.clientY, phi: phi, theta: theta };
     inertia = 0; lastDX = e.clientX; lastDT = performance.now();
     try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
   });
   canvas.addEventListener('pointermove', function(e){
     if (!drag) return;
     var now = performance.now();
-    if (lastDT) { var dt = now - lastDT; if (dt > 0) inertia = (e.clientX - lastDX) / dt * 16 * 0.35; }
+    if (lastDT) { var dt = now - lastDT; if (dt > 0) inertia = Math.max(-0.06, Math.min(0.06, (e.clientX - lastDX) / dt * 16 * 0.0055)); }
     lastDX = e.clientX; lastDT = now;
-    angle = drag.angle + (e.clientX - drag.x) * 0.35;
-    tilt = Math.max(-50, Math.min(55, drag.tilt + (e.clientY - drag.y) * 0.22));
+    phi = drag.phi + (e.clientX - drag.x) * 0.0055;
+    theta = Math.max(-0.7, Math.min(1.15, drag.theta + (e.clientY - drag.y) * 0.0035));
   });
   ['pointerup', 'pointercancel'].forEach(function(ev){
     canvas.addEventListener(ev, function(){ drag = null; });
   });
-  function startGlobe(){ if (!rafId) rafId = requestAnimationFrame(drawGlobe); }
-  function stopGlobe(){ if (rafId) { cancelAnimationFrame(rafId); rafId = null; } }
+  function startGlobe(){
+    if (cobeGlobe) { if (!cobePlaying) { cobeGlobe.toggle(); cobePlaying = true; } return; }
+    if (cobeLoading) return;
+    cobeLoading = true;
+    import('https://cdn.jsdelivr.net/npm/cobe@0.6.5/+esm').then(function(m){
+      cobeLoading = false;
+      try {
+        cobeGlobe = m.default(canvas, {
+          devicePixelRatio: 2,
+          width: 680, height: 480,
+          phi: phi, theta: theta,
+          dark: 0.85,
+          diffuse: 1.2,
+          scale: 1.15,
+          mapSamples: 18000,
+          mapBrightness: 10,
+          baseColor: [0.35, 0.42, 0.58],
+          markerColor: [1, 0.32, 0.45],
+          glowColor: [0.30, 0.11, 0.17],
+          markers: buildMarkers(),
+          onRender: function(state){
+            if (!drag) { phi += 0.0026 + inertia; inertia *= 0.95; if (Math.abs(inertia) < 0.00005) inertia = 0; }
+            state.phi = phi;
+            state.theta = theta;
+            state.markers = buildMarkers();
+            drawArcs();
+          }
+        });
+        cobePlaying = true;
+        if (!wrap.classList.contains('open')) { cobeGlobe.toggle(); cobePlaying = false; }
+      } catch (e) { console.warn('Cobe init:', e && e.message); }
+    }).catch(function(e){ cobeLoading = false; console.warn('Cobe load:', e && e.message); });
+  }
+  function stopGlobe(){
+    if (actx) actx.clearRect(0, 0, 680, 480);
+    if (cobeGlobe && cobePlaying) { cobeGlobe.toggle(); cobePlaying = false; }
+  }
 
-  wrap.addEventListener('mouseenter', startGlobe);
-  wrap.addEventListener('mouseleave', function(){ if (!pinned) stopGlobe(); });
-  wrap.addEventListener('focusin', startGlobe);
-  wrap.addEventListener('focusout', function(){ if (!pinned) stopGlobe(); });
+  var suppressHover = false, suppressFocus = false;
+  function openPopup(){
+    wrap.classList.add('open');
+    pill.setAttribute('aria-expanded', 'true');
+    startGlobe();
+  }
+  function closePopup(){
+    pinned = false;
+    wrap.classList.remove('open');
+    pill.setAttribute('aria-expanded', 'false');
+    stopGlobe();
+  }
+  wrap.addEventListener('mouseenter', function(){
+    suppressHover = false;
+    suppressFocus = false;
+    openPopup();
+  });
+  wrap.addEventListener('mouseleave', function(){
+    suppressHover = false;
+    if (!pinned && !(document.activeElement && wrap.contains(document.activeElement))) { wrap.classList.remove('open'); pill.setAttribute('aria-expanded', 'false'); stopGlobe(); }
+  });
+  wrap.addEventListener('focusin', function(){
+    suppressFocus = false;
+    openPopup();
+  });
+  wrap.addEventListener('focusout', function(e){
+    suppressFocus = false;
+    if (!pinned && !(e.relatedTarget && wrap.contains(e.relatedTarget))) { wrap.classList.remove('open'); pill.setAttribute('aria-expanded', 'false'); stopGlobe(); }
+  });
   pill.addEventListener('click', function(){
-    pinned = !pinned;
-    wrap.classList.toggle('open', pinned);
-    pill.setAttribute('aria-expanded', pinned ? 'true' : 'false');
-    if (pinned) startGlobe(); else stopGlobe();
+    if (pinned) {
+      closePopup();
+      suppressHover = true;
+      suppressFocus = true;
+      pill.blur();
+    } else {
+      pinned = true;
+      suppressHover = false;
+      suppressFocus = false;
+      openPopup();
+    }
+  });
+  addEventListener('scroll', function(){
+    if (!pinned && !wrap.classList.contains('open')) return;
+    closePopup();
+    suppressHover = true;
+    suppressFocus = true;
+    if (document.activeElement && wrap.contains(document.activeElement)) pill.blur();
+  }, { passive: true });
+  addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && wrap.classList.contains('open')) {
+      closePopup();
+      suppressHover = true;
+      suppressFocus = true;
+      pill.blur();
+    }
+  });
+  document.addEventListener('click', function(e){
+    if (pinned && !wrap.contains(e.target)) closePopup();
   });
 
   function refresh(){
