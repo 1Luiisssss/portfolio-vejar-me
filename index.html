@@ -26,7 +26,7 @@
 <script>document.documentElement.className+=' js'</script>
 <noscript><style>#pre{display:none}.hz,.rv,.wi{opacity:1!important;transform:none!important}.js .nav{transform:none}</style></noscript>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=UnifrakturCook:wght@700&family=Oswald:wght@600&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=UnifrakturCook:wght@700&family=Oswald:wght@600&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <script data-goatcounter="https://vejar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 body{margin:0;background:#000000}
@@ -90,7 +90,7 @@ html.lock{overflow:hidden}
 .links a{position:relative;padding:4px 0;transition:color .2s}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#ffffff;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
 .links a.on{color:#fff}.links a.on::after{transform:scaleX(1)}
-@media(max-width:720px){.links{display:none}}
+@media(max-width:720px){.navin{position:relative;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.links{display:flex;order:3;flex:0 0 100%;gap:22px;overflow-x:auto;white-space:nowrap;padding:8px 0 3px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{flex:none;font-size:12px}.navin>div:last-child{margin-left:auto}}
 /* Entrada del hero */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .wi{display:inline-block;transform:translateY(112%)}
@@ -355,7 +355,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <main>
 <div id="top" style="position:relative;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,255,255,.55),rgba(90,15,45,.25) 55%,transparent 80%)">
 <div id="hero" style="max-width:760px;margin:0 auto;padding:130px 24px 100px;text-align:center">
-<h1 class="hero-logo"><img src="img/ezrynn-hero.webp" alt="Ezrynn" fetchpriority="high"></h1>
+<h1 class="hero-logo"><img src="img/ezrynn-hero.webp" alt="Ezrynn" fetchpriority="high" decoding="async"></h1>
 <div class="hero-foot-row"><span data-en="Digital &amp; web design">Diseño digital y web</span><a href="#proyectos" data-en="View projects">Ver proyectos ↓</a><span data-en="Chillán, Chile">Chillán, Chile</span></div>
 </div>
 </div>
@@ -363,7 +363,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <section class="sec" id="herramientas" style="padding-top:40px;padding-bottom:40px">
 <div class="eb"><i></i><span data-en="Tools">Herramientas</span></div>
 <h2 class="h2" data-en="What I work with">Con lo que trabajo</h2>
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px"><span class="chip"><img src="img/ic/figma.png" alt="" loading="lazy">Figma</span><span class="chip"><img src="img/ic/html5.png" alt="" loading="lazy"><img src="img/ic/css3.png" alt="" loading="lazy"><span data-en="HTML &amp; CSS">HTML y CSS</span></span><span class="chip"><img src="img/ic/js.png" alt="" loading="lazy">JavaScript</span><span class="chip"><img src="img/ic/ps.png" alt="" loading="lazy">Photoshop</span><span class="chip"><img src="img/ic/ai.png" alt="" loading="lazy">Illustrator</span><span class="chip"><img src="img/ic/ae.png" alt="" loading="lazy">After Effects</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px"><span class="chip"><img src="img/ic/figma.png" alt="" loading="lazy" decoding="async">Figma</span><span class="chip"><img src="img/ic/html5.png" alt="" loading="lazy" decoding="async"><img src="img/ic/css3.png" alt="" loading="lazy" decoding="async"><span data-en="HTML &amp; CSS">HTML y CSS</span></span><span class="chip"><img src="img/ic/js.png" alt="" loading="lazy" decoding="async">JavaScript</span><span class="chip"><img src="img/ic/ps.png" alt="" loading="lazy" decoding="async">Photoshop</span><span class="chip"><img src="img/ic/ai.png" alt="" loading="lazy" decoding="async">Illustrator</span><span class="chip"><img src="img/ic/ae.png" alt="" loading="lazy" decoding="async">After Effects</span></div>
 </section>
 
 <section class="sec" id="proyectos" style="padding-top:72px;background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(120,20,60,.22),transparent 75%)">
@@ -384,7 +384,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="about-grid">
 <figure class="portrait">
 <div class="p-fallback" aria-hidden="true">LV</div>
-<img src="img/luis.jpg" alt="Luis Vejar, diseñador web" data-en-alt="Luis Vejar, web designer" width="800" height="1000" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
+<img src="img/luis.jpg" alt="Luis Vejar, diseñador web" data-en-alt="Luis Vejar, web designer" width="800" height="1000" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()" decoding="async">
 <figcaption>Luis Vejar · Chillán, Chile</figcaption>
 </figure>
 <p class="lead" style="text-align:left;margin:0;max-width:none" data-en-html="I'm Luis Vejar, a digital designer from Chillán. I study Digital Design and sign my work as Ezrynn. I design identities and websites for brands that want to look professional: clear hierarchy, concise copy and clean code. I previously ran <a href='https://zenithstudio.qzz.io' target='_blank' rel='noopener' style='color:#ffffff;text-decoration:underline'>AstrumSMP</a>, a Minecraft server — that's where I learned to care about detail.<br><span style='display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84'>Chillán · Working online · Replies in under 24 h</span>">Soy Luis Vejar, diseñador digital de Chillán. Estudio Diseño Digital y firmo como Ezrynn. Diseño identidades y sitios para marcas que quieren verse profesionales: jerarquía clara, texto justo y código limpio. Antes administré <a href="https://zenithstudio.qzz.io" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline">AstrumSMP</a>, un servidor de Minecraft — ahí aprendí a cuidar el detalle.<br><span style="display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84">Chillán · Trabajo online · Respondo en menos de 24 h</span></p>
@@ -460,7 +460,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="fc"><b data-en="Browse">Navegar</b><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#servicios" data-en="Services">Servicios</a></div>
 <div class="fc"><b data-en="Social">Redes</b><a href="https://www.instagram.com/unflaggeddd/">Instagram</a></div><div class="fc"><b data-en="Legal">Legal</b><button class="legal-link" type="button" data-legal="legal-aviso" data-en="Legal notice">Aviso legal</button><button class="legal-link" type="button" data-legal="legal-privacidad" data-en="Privacy">Privacidad</button></div>
 </div>
-<div style="max-width:1120px;margin:0 auto;padding:0 24px 30px;text-align:center"><div style="width:min(700px,94%);aspect-ratio:23/7;margin:0 auto;overflow:hidden"><img src="img/ezrynn-hero.webp" alt="Ezrynn" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center"></div></div></footer>
+<div style="max-width:1120px;margin:0 auto;padding:0 24px 30px;text-align:center"><div style="width:min(700px,94%);aspect-ratio:23/7;margin:0 auto;overflow:hidden"><img src="img/ezrynn-hero.webp" alt="Ezrynn" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center" decoding="async"></div></div></footer>
 
 </div>
 
