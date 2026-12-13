@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="Ezrynn">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://vejar.me/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://vejar.goatcounter.com; connect-src 'self' https://vejar.goatcounter.com https://ipwho.is https://cdn.jsdelivr.net https://*.ably.net wss://*.ably.net https://*.ably.io wss://*.ably.io https://*.ably-realtime.com wss://*.ably-realtime.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://vejar.goatcounter.com; connect-src 'self' https://vejar.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","@id":"https://vejar.me/#business","name":"Ezrynn","alternateName":"Luis Vejar","url":"https://vejar.me/","image":"https://vejar.me/og.jpg","logo":"https://vejar.me/og.jpg","email":"luis@vejar.me","description":"Diseño web, identidad visual e interfaces desde Chillán, Chile.","priceRange":"$$","address":{"@type":"PostalAddress","addressLocality":"Chillán","addressRegion":"Ñuble","addressCountry":"CL"},"areaServed":["CL","Worldwide"],"sameAs":["https://www.instagram.com/unflaggeddd/"],"founder":{"@type":"Person","name":"Luis Vejar","sameAs":["https://www.instagram.com/unflaggeddd/"]}}
 </script>
@@ -26,7 +26,7 @@
 <script>document.documentElement.className+=' js'</script>
 <noscript><style>#pre{display:none}.hz,.rv,.wi{opacity:1!important;transform:none!important}.js .nav{transform:none}</style></noscript>
 
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=UnifrakturCook:wght@700&family=Oswald:wght@600&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=UnifrakturCook:wght@700&family=Oswald:wght@600&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
 <script data-goatcounter="https://vejar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <style>
 body{margin:0;background:#000000}
@@ -90,7 +90,7 @@ html.lock{overflow:hidden}
 .links a{position:relative;padding:4px 0;transition:color .2s}
 .links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:#ffffff;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
 .links a.on{color:#fff}.links a.on::after{transform:scaleX(1)}
-@media(max-width:720px){.links{display:none}}
+@media(max-width:720px){.navin{position:relative;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}.links{display:flex;order:3;flex:0 0 100%;gap:22px;overflow-x:auto;white-space:nowrap;padding:8px 0 3px;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{flex:none;font-size:12px}.navin>div:last-child{margin-left:auto}}
 /* Entrada del hero */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
 .wi{display:inline-block;transform:translateY(112%)}
@@ -337,41 +337,6 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 #contacto .contact-direct a{text-decoration:none}
 #contacto .contact-direct a:hover{color:#ff4d6d!important}
 @media(max-width:900px){#contacto .contact-grid{grid-template-columns:1fr}}
-/* Contador en vivo (Ably Presence) */
-.live-pill{display:none;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 11px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#ffffff}
-.live-pill i{width:7px;height:7px;border-radius:50%;background:#57d977;display:block;animation:livePulse 1.8s infinite}
-@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(87,217,119,.5)}70%{box-shadow:0 0 0 7px rgba(87,217,119,0)}100%{box-shadow:0 0 0 0 rgba(87,217,119,0)}}
-
-/* Contador en vivo — globo al pasar el cursor */
-.live-wrap{position:relative;display:inline-flex}
-.live-pill{background:transparent;font-family:ui-monospace,Menlo,Consolas,monospace}
-.live-popup{position:absolute;top:calc(100% + 10px);right:0;width:292px;background:#0d0d0d;border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px 12px;opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .25s,transform .25s;z-index:60;box-shadow:0 24px 60px -20px rgba(0,0,0,.8)}
-.live-wrap.open .live-popup{opacity:1;transform:none}
-.live-pop-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#d8d8d2}
-.live-pop-head b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent,#ff4d6d)}
-.live-pop-list{display:block;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.14em;color:#8a8a84;margin-top:8px;min-height:14px}
-@media(max-width:640px){.live-popup{right:auto;left:50%;transform:translate(-50%,6px)}.live-wrap.open .live-popup{transform:translate(-50%,0)}}
-
-/* Globo 3D — cuadro en vivo (solo #livePopup) */
-.live-popup{width:min(372px,94vw);padding:16px 18px 14px;border-radius:20px;background:rgba(10,10,10,.94);backdrop-filter:blur(12px)}
-.live-pop-title{display:flex;align-items:center;gap:8px}
-.live-dotpulse{width:8px;height:8px;border-radius:50%;background:#57d977;display:block;box-shadow:0 0 0 0 rgba(87,217,119,.5);animation:livePulse 1.8s infinite}
-.live-pop-sub{display:block;margin-top:6px;font-size:11px;color:#8a8a84}
-#livePopNum{font-size:26px;font-weight:800;letter-spacing:-.02em}
-.live-bar-row{display:flex;align-items:center;gap:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;letter-spacing:.12em;color:#bdbdb8;margin-top:7px}
-.live-bar{flex:1;height:5px;border-radius:99px;background:rgba(255,255,255,.10);overflow:hidden}
-.live-bar i{display:block;height:100%;background:var(--accent,#ff4d6d);border-radius:99px}
-.live-bar-row b{color:#ffffff;min-width:18px;text-align:right}
-#liveGlobe:active{cursor:grabbing}
-
-/* Globo arrastrable: el cuadro abierto recibe el mouse/toque */
-.live-wrap.open .live-popup{pointer-events:auto}
-.live-globebox{position:relative;display:block;width:min(340px,100%);margin:6px auto 0}
-#liveArcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.live-pill #liveNum{letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
-@media(max-width:1020px){#liveNum{display:none}}
-#liveGlobe{width:100%!important;height:auto!important;touch-action:none;cursor:grab}
-#liveGlobe:active{cursor:grabbing}
 </style>
 
 </head>
@@ -384,13 +349,13 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <header class="nav"><div class="navin">
 <a class="logo" href="#top" aria-label="Ezrynn, inicio" data-en-aria="Ezrynn, home"><svg class="mark" viewBox="0 0 361 347" aria-hidden="true"><polygon fill="currentColor" points="135,0 134,117 27,78 0,163 111,198 39,294 111,346 179,249 248,346 319,293 249,198 360,161 332,78 225,117 225,0"/></svg><span>Ezrynn</span></a>
 <div class="links"><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#como-trabajo" data-en="How it works">Cómo trabajo</a><a href="#servicios" data-en="Services">Servicios</a><a href="#faq">FAQ</a></div>
-<div style="display:flex;align-items:center;gap:12px"><span class="live-wrap" id="liveWrap"><button id="liveCount" class="live-pill" type="button" aria-haspopup="true" aria-expanded="false" title="Personas viendo esta página ahora"><i></i><span id="liveNum" data-en="Live">En vivo</span></button><span class="live-popup" id="livePopup" role="tooltip"><span class="live-pop-head"><span class="live-pop-title"><i class="live-dotpulse"></i><span data-en="Connected visitors">Visitantes conectados</span></span><b id="livePopNum">0</b></span><span class="live-pop-sub" data-en="Viewing from around the world right now">Mirando desde algún lugar del mundo ahora</span><span class="live-globebox"><canvas id="liveGlobe" width="680" height="480" style="width:100%;height:auto;display:block;cursor:grab;touch-action:none"></canvas><canvas id="liveArcs" width="680" height="480" aria-hidden="true"></canvas></span><span class="live-pop-list" id="livePopList"></span></span></span><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
+<div style="display:flex;align-items:center;gap:12px"><button class="lang" id="lang" type="button" aria-label="EN · Cambiar a inglés">EN</button>
 <a href="#contacto" class="btn" style="padding:7px 16px;font-size:13px" data-en="Contact">Contacto</a></div>
 </div></header>
 <main>
 <div id="top" style="position:relative;background:radial-gradient(ellipse 70% 55% at 50% 0%,rgba(255,255,255,.55),rgba(90,15,45,.25) 55%,transparent 80%)">
 <div id="hero" style="max-width:760px;margin:0 auto;padding:130px 24px 100px;text-align:center">
-<h1 class="hero-logo"><img src="img/ezrynn-hero.webp" alt="Ezrynn" fetchpriority="high"></h1>
+<h1 class="hero-logo"><img src="img/ezrynn-hero.webp" alt="Ezrynn" fetchpriority="high" decoding="async"></h1>
 <div class="hero-foot-row"><span data-en="Digital &amp; web design">Diseño digital y web</span><a href="#proyectos" data-en="View projects">Ver proyectos ↓</a><span data-en="Chillán, Chile">Chillán, Chile</span></div>
 </div>
 </div>
@@ -398,7 +363,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <section class="sec" id="herramientas" style="padding-top:40px;padding-bottom:40px">
 <div class="eb"><i></i><span data-en="Tools">Herramientas</span></div>
 <h2 class="h2" data-en="What I work with">Con lo que trabajo</h2>
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px"><span class="chip"><img src="img/ic/figma.png" alt="" loading="lazy">Figma</span><span class="chip"><img src="img/ic/html5.png" alt="" loading="lazy"><img src="img/ic/css3.png" alt="" loading="lazy"><span data-en="HTML &amp; CSS">HTML y CSS</span></span><span class="chip"><img src="img/ic/js.png" alt="" loading="lazy">JavaScript</span><span class="chip"><img src="img/ic/ps.png" alt="" loading="lazy">Photoshop</span><span class="chip"><img src="img/ic/ai.png" alt="" loading="lazy">Illustrator</span><span class="chip"><img src="img/ic/ae.png" alt="" loading="lazy">After Effects</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px"><span class="chip"><img src="img/ic/figma.png" alt="" loading="lazy" decoding="async">Figma</span><span class="chip"><img src="img/ic/html5.png" alt="" loading="lazy" decoding="async"><img src="img/ic/css3.png" alt="" loading="lazy" decoding="async"><span data-en="HTML &amp; CSS">HTML y CSS</span></span><span class="chip"><img src="img/ic/js.png" alt="" loading="lazy" decoding="async">JavaScript</span><span class="chip"><img src="img/ic/ps.png" alt="" loading="lazy" decoding="async">Photoshop</span><span class="chip"><img src="img/ic/ai.png" alt="" loading="lazy" decoding="async">Illustrator</span><span class="chip"><img src="img/ic/ae.png" alt="" loading="lazy" decoding="async">After Effects</span></div>
 </section>
 
 <section class="sec" id="proyectos" style="padding-top:72px;background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(120,20,60,.22),transparent 75%)">
@@ -419,7 +384,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="about-grid">
 <figure class="portrait">
 <div class="p-fallback" aria-hidden="true">LV</div>
-<img src="img/luis.jpg" alt="Luis Vejar, diseñador web" data-en-alt="Luis Vejar, web designer" width="800" height="1000" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()">
+<img src="img/luis.jpg" alt="Luis Vejar, diseñador web" data-en-alt="Luis Vejar, web designer" width="800" height="1000" onload="this.parentNode.classList.add('has-photo')" onerror="this.remove()" decoding="async">
 <figcaption>Luis Vejar · Chillán, Chile</figcaption>
 </figure>
 <p class="lead" style="text-align:left;margin:0;max-width:none" data-en-html="I'm Luis Vejar, a digital designer from Chillán. I study Digital Design and sign my work as Ezrynn. I design identities and websites for brands that want to look professional: clear hierarchy, concise copy and clean code. I previously ran <a href='https://zenithstudio.qzz.io' target='_blank' rel='noopener' style='color:#ffffff;text-decoration:underline'>AstrumSMP</a>, a Minecraft server — that's where I learned to care about detail.<br><span style='display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84'>Chillán · Working online · Replies in under 24 h</span>">Soy Luis Vejar, diseñador digital de Chillán. Estudio Diseño Digital y firmo como Ezrynn. Diseño identidades y sitios para marcas que quieren verse profesionales: jerarquía clara, texto justo y código limpio. Antes administré <a href="https://zenithstudio.qzz.io" target="_blank" rel="noopener" style="color:#ffffff;text-decoration:underline">AstrumSMP</a>, un servidor de Minecraft — ahí aprendí a cuidar el detalle.<br><span style="display:inline-block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8a8a84">Chillán · Trabajo online · Respondo en menos de 24 h</span></p>
@@ -474,14 +439,14 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div><div class="cl" data-en="Location">Ubicación</div><span data-en="Chillán, Chile · Working online">Chillán, Chile · Trabajo en línea</span></div>
 <div><div class="cl">Instagram</div><a href="https://www.instagram.com/unflaggeddd/" style="color:#d4d4d8">@unflaggeddd <span aria-hidden="true">↗</span></a></div>
 </div>
-<div class="contact-form" style="display:grid;gap:28px">
+<div class="contact-form" style="display:grid;gap:28px" aria-label="Formulario de contacto" data-en-aria="Contact form">
 <div><div class="cl" style="color:#f4f4f5;font-size:14px;margin-bottom:12px" data-en="Name (required)">Nombre (obligatorio)</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-<label class="cl"><span data-en="Name">Nombre</span><input class="ci" type="text"></label>
-<label class="cl"><span data-en="Last name">Apellido</span><input class="ci" type="text"></label>
+<label class="cl"><span data-en="Name">Nombre</span><input class="ci" name="given-name" type="text" autocomplete="given-name" maxlength="80" required aria-required="true" aria-describedby="msg"></label>
+<label class="cl"><span data-en="Last name">Apellido</span><input class="ci" name="family-name" type="text" autocomplete="family-name" maxlength="80"></label>
 </div></div>
-<label class="cl"><span data-en="Email (required)">Correo (obligatorio)</span><input class="ci" type="email"></label>
-<label class="cl"><span data-en="Message (required)">Mensaje (obligatorio)</span><textarea class="ci" rows="3" style="resize:none"></textarea></label>
+<label class="cl"><span data-en="Email (required)">Correo (obligatorio)</span><input class="ci" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true" aria-describedby="msg"></label>
+<label class="cl"><span data-en="Message (required)">Mensaje (obligatorio)</span><textarea class="ci" name="message" rows="3" maxlength="5000" required aria-required="true" aria-describedby="msg" style="resize:vertical"></textarea></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><button type="button" id="send" class="btn" style="border:0;cursor:pointer;font-family:inherit" data-en="Send">Enviar</button><a class="btn" href="https://wa.me/56983428506?text=Hola%20Luis%2C%20vi%20tu%20portafolio%20y%20quiero%20consultar%20por%20un%20proyecto" target="_blank" rel="noopener" style="border:0;cursor:pointer">WhatsApp →</a><span id="msg" role="status" style="font-size:13px;color:#9a9aa3"></span></div>
 </div>
 </div>
@@ -495,7 +460,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="fc"><b data-en="Browse">Navegar</b><a href="#proyectos" data-en="Projects">Proyectos</a><a href="#sobre-mi" data-en="About">Sobre mí</a><a href="#servicios" data-en="Services">Servicios</a></div>
 <div class="fc"><b data-en="Social">Redes</b><a href="https://www.instagram.com/unflaggeddd/">Instagram</a></div><div class="fc"><b data-en="Legal">Legal</b><button class="legal-link" type="button" data-legal="legal-aviso" data-en="Legal notice">Aviso legal</button><button class="legal-link" type="button" data-legal="legal-privacidad" data-en="Privacy">Privacidad</button></div>
 </div>
-<div style="max-width:1120px;margin:0 auto;padding:0 24px 30px;text-align:center"><div style="width:min(700px,94%);aspect-ratio:23/7;margin:0 auto;overflow:hidden"><img src="img/ezrynn-hero.webp" alt="Ezrynn" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center"></div></div></footer>
+<div style="max-width:1120px;margin:0 auto;padding:0 24px 30px;text-align:center"><div style="width:min(700px,94%);aspect-ratio:23/7;margin:0 auto;overflow:hidden"><img src="img/ezrynn-hero.webp" alt="Ezrynn" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover;object-position:center" decoding="async"></div></div></footer>
 
 </div>
 
@@ -536,11 +501,11 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <h3 id="legal-privacidad-title" data-en="Privacy policy">Política de privacidad</h3>
 <p class="case-sub" data-en="Last updated: December 2026">Última actualización: diciembre de 2026</p>
 <div class="legal-body">
-<h4 data-en="1. Data I collect">1. Datos que recopilo</h4><p data-en="Only data you provide: your name, email and message from the contact form. When you send it, your email client opens a message addressed to me; this site does not store that data on its own server. I also use GoatCounter for aggregate visit analytics (page views and traffic source), with no first-party tracking cookies, and Google Fonts to load the typefaces, which sends technical data such as your IP address to those providers. With the live counter, Ably also processes your presence connection only to count currently connected visitors. On joining, your browser queries ipwho.is to learn only your country; that country (no city or exact address) is shared on the presence channel to show your approximate location on the globe.">Solo los datos que tú entregas: nombre, correo y mensaje del formulario de contacto. Al enviarlo, tu cliente de correo abre un mensaje dirigido a mí; este sitio no almacena esos datos en un servidor propio. Además, uso GoatCounter para medición agregada de visitas (páginas vistas y origen del tráfico), sin cookies de rastreo propias, y Google Fonts para cargar las tipografías, al hacerlo esos proveedores reciben datos técnicos como tu dirección IP. Con el contador en vivo, Ably además procesa tu conexión de presencia solo para contar visitantes conectados en ese momento. Al entrar, tu navegador consulta ipwho.is para conocer solo tu país; ese país (sin ciudad ni dirección exacta) se comparte en el canal de presencia para mostrar tu punto aproximado en el globo.</p>
+<h4 data-en="1. Data I collect">1. Datos que recopilo</h4><p data-en="Only data you provide: your name, email and message through the contact form. Sending the form opens your email app; this site does not store the message on its own server. I use GoatCounter for aggregate visit analytics (page views and traffic source), without first-party tracking cookies, and Google Fonts to load typefaces. Those providers may receive technical data such as your IP address under their own policies.">Solo los datos que entregas mediante el formulario: nombre, correo y mensaje. Al enviarlo, se abre tu aplicación de correo; este sitio no almacena el mensaje en un servidor propio. Uso GoatCounter para estadísticas agregadas de visitas (páginas vistas y origen del tráfico), sin cookies de seguimiento propias, y Google Fonts para cargar las tipografías. Esos proveedores pueden recibir datos técnicos como tu dirección IP conforme a sus propias políticas.</p>
 <h4 data-en="2. Why I use them">2. Para qué los uso</h4><p data-en="To answer your inquiry, prepare quotes, provide the contracted services, maintain and improve the site, and understand which content is visited.">Para responder tu consulta, preparar cotizaciones, prestar los servicios contratados, mantener y mejorar el sitio, y entender qué contenidos se visitan.</p>
 <h4 data-en="3. Basis and retention">3. Base y conservación</h4><p data-en="The basis is your consent when submitting the form and the legitimate interest in measuring site use in aggregate. Emails are kept for as long as needed to reply and manage the business relationship; analytics is aggregate and does not identify individuals.">La base es tu consentimiento al enviar el formulario y el interés legítimo en medir el uso del sitio de forma agregada. Los correos se conservan el tiempo necesario para responder y gestionar la relación comercial; la analítica es agregada y no identifica a personas.</p>
 <h4 data-en="4. Your rights">4. Tus derechos</h4><p data-en="You may request access, rectification, cancellation (erasure) or objection regarding your personal data, in accordance with Chilean data protection law. Write to luis@vejar.me describing your request and I will reply within a reasonable timeframe.">Puedes solicitar acceso, rectificación, cancelación (supresión) u oposición sobre tus datos personales, conforme a la ley chilena de protección de datos. Escríbeme a luis@vejar.me indicando tu solicitud y responderé dentro de un plazo razonable.</p>
-<h4 data-en="5. Third parties">5. Terceros</h4><p data-en="I do not sell your personal data. Third parties are involved only when you contact them or use the site: your email provider, WhatsApp or Instagram if you choose those channels, GoatCounter for analytics, Google for fonts and Ably and ipwho.is for the live counter, each under their own policies.">No vendo tus datos personales. Solo intervienen terceros cuando tú los contactas o cuando usas el sitio: tu proveedor de correo, WhatsApp o Instagram si eliges esos canales, GoatCounter para analítica, Google para las fuentes y Ably e ipwho.is para el contador en vivo, cada uno bajo sus propias políticas.</p>
+<h4 data-en="5. Third parties">5. Terceros</h4><p data-en="I do not sell personal data. Third parties are involved only when you use the site or contact them: your email provider, WhatsApp or Instagram if you choose those channels, GoatCounter for aggregate analytics, and Google Fonts for typefaces. Each provider operates under its own policies.">No vendo datos personales. Solo intervienen terceros cuando usas el sitio o los contactas: tu proveedor de correo, WhatsApp o Instagram si eliges esos canales, GoatCounter para estadísticas agregadas y Google Fonts para las tipografías. Cada proveedor opera bajo sus propias políticas.</p>
 <h4 data-en="6. Security and changes">6. Seguridad y cambios</h4><p data-en="I apply reasonable technical measures appropriate for an informational site (HTTPS and providers with security practices), though no internet security is absolute. I may update this policy; the date above shows the current version.">Aplico medidas técnicas razonables acordes a un sitio informativo (HTTPS y proveedores con prácticas de seguridad), sin que exista seguridad absoluta en internet. Puedo actualizar esta política; la fecha de la versión vigente será la indicada arriba.</p>
 </div>
 </div>
@@ -684,9 +649,10 @@ if(send)f.forEach(function(x){if(x.tagName!=='TEXTAREA')x.addEventListener('keyd
 if(send&&f.length>=4)send.addEventListener('click',function(){
   f.forEach(function(x){x.classList.remove('bad')});
   var n=f[0].value.trim(),a=f[1].value.trim(),mail=f[2].value.trim(),t=f[3].value.trim(),ok=true;
-  if(!n){f[0].classList.add('bad');ok=false}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){f[2].classList.add('bad');ok=false}
-  if(!t){f[3].classList.add('bad');ok=false}
+  f.forEach(function(x){x.removeAttribute('aria-invalid')});
+  if(!n){f[0].classList.add('bad');f[0].setAttribute('aria-invalid','true');ok=false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){f[2].classList.add('bad');f[2].setAttribute('aria-invalid','true');ok=false}
+  if(!t){f[3].classList.add('bad');f[3].setAttribute('aria-invalid','true');ok=false}
   if(!ok){msg.textContent=T().fill;msg.style.color='#d8d8d2';return}
   var body=(lang==='en'?"Hi, I'm ":'Hola, soy ')+n+(a?' '+a:'')+' ('+mail+').\n\n'+t;
   location.href='mailto:luis@vejar.me?subject='+encodeURIComponent(T().subject+n)+'&body='+encodeURIComponent(body);
@@ -753,256 +719,6 @@ if(cdlg){
   if(cta)cta.addEventListener('click',function(){closeCase()});
 }
 })();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@ably/pubsub-device@3.3.0/dist/cdn/ably.min.js"></script>
-<script>
-(function(){
-  // TU API KEY DE ABLY VA SOLO EN ESTE ARCHIVO (reemplaza el marcador). Nunca la pegues en un chat.
-  var ABLY_KEY = 'Xeuw0w.vBTRYw:J2IWAkQpDI-fcQ1uwuHy5OUNm7jrnqOvkLxrek983W4';
-  if (!window.AblyPubSub || !ABLY_KEY || ABLY_KEY.indexOf('PEGA_') === 0) return;
-  var pill = document.getElementById('liveCount');
-  var num = document.getElementById('liveNum');
-  var popNum = document.getElementById('livePopNum');
-  var popList = document.getElementById('livePopList');
-  var wrap = document.getElementById('liveWrap');
-  var canvas = document.getElementById('liveGlobe');
-  var actx = document.getElementById('liveArcs').getContext('2d');
-  var CENTROIDS = {"CL":[-33.4,-70.7],"AR":[-38.4,-63.6],"BR":[-14.2,-51.9],"MX":[23.6,-102.6],"CO":[4.6,-74.1],"PE":[-9.2,-75.0],"VE":[6.4,-66.6],"EC":[-1.8,-78.2],"BO":[-16.3,-63.6],"PY":[-23.4,-58.4],"UY":[-32.5,-55.8],"US":[39.8,-98.6],"CA":[56.1,-106.3],"ES":[40.2,-3.6],"PT":[39.6,-8.0],"FR":[46.6,2.5],"DE":[51.1,10.4],"IT":[41.9,12.6],"GB":[54.0,-2.5],"IE":[53.4,-8.2],"NL":[52.2,5.3],"BE":[50.6,4.6],"CH":[46.8,8.2],"AT":[47.6,14.1],"PL":[51.9,19.4],"SE":[60.2,18.6],"NO":[60.5,8.5],"DK":[56.0,10.0],"FI":[61.9,25.7],"RU":[61.5,105.3],"UA":[48.4,31.2],"RO":[45.9,25.0],"GR":[39.1,21.8],"TR":[38.9,35.2],"IL":[31.0,34.9],"AE":[24.2,54.3],"SA":[24.6,46.7],"IN":[21.1,78.4],"CN":[35.0,104.2],"JP":[36.2,138.3],"KR":[36.5,127.9],"TW":[23.7,121.0],"SG":[1.35,103.8],"TH":[15.9,101.0],"VN":[14.1,108.3],"ID":[-2.2,118.0],"PH":[12.9,121.8],"AU":[-25.3,133.8],"NZ":[-41.8,172.8],"ZA":[-29.0,24.7],"EG":[26.8,30.8],"NG":[9.1,8.7],"KE":[0.0,37.9],"MA":[31.8,-6.0],"GT":[15.5,-90.3],"CU":[21.5,-77.8],"DO":[18.7,-70.2],"PA":[8.7,-80.8],"CR":[9.7,-84.1],"SV":[13.8,-88.9],"HN":[15.2,-86.2],"NI":[12.9,-85.2],"JM":[18.1,-77.3],"IS":[65.0,-18.7],"CZ":[49.8,15.5],"SK":[48.7,19.7],"HU":[47.2,19.5],"HR":[45.3,16.4],"RS":[44.0,20.8],"BG":[42.7,25.5],"EE":[58.8,25.0],"LV":[56.9,24.6],"LT":[55.7,23.9]};
-  var livePoints = [];
-  var pinned = false;
-  var phi = 0, theta = 0.2, drag = null, inertia = 0, lastDX = 0, lastDT = 0;
-  var cobeGlobe = null, cobeLoading = false, cobePlaying = false;
-
-  function buildMarkers(){
-    var out = [];
-    livePoints.forEach(function(pt){
-      if (pt.code === 'CL') return;
-      out.push({ location: [pt.lat, pt.lon], size: 0.045 + Math.min(pt.count, 6) * 0.012, color: [1, 0.32, 0.45] });
-    });
-    out.push({ location: [-33.4, -70.7], size: 0.085, color: [1, 1, 1] });
-    return out;
-  }
-  // Misma rotacion que el shader de Cobe: devuelve el vector en espacio de pantalla (x,y,z)
-  function projectCobe(lat, lon, ph, th){
-    var c = lat * Math.PI / 180, a = lon * Math.PI / 180 - Math.PI;
-    var t = Math.cos(c);
-    var P0 = -t * Math.cos(a), P1 = Math.sin(c), P2 = t * Math.sin(a);
-    var cp = Math.cos(ph), sp = Math.sin(ph), ct = Math.cos(th), st = Math.sin(th);
-    var ux = cp * P0 + sp * P2;
-    var uy = sp * st * P0 + ct * P1 - st * cp * P2;
-    var uz = -sp * ct * P0 + st * P1 + ct * cp * P2;
-    return [ux, uy, uz];
-  }
-  function toXY(u){
-    return [((0.92 * u[0] * (480 / 680)) + 1) * 340, (1 - 0.92 * u[1]) * 240];
-  }
-  function drawArcs(){
-    if (!actx) return;
-    actx.clearRect(0, 0, 680, 480);
-    var homeU = projectCobe(-33.4, -70.7, phi, theta);
-    if (homeU[2] <= 0.08) return;
-    var hp = toXY(homeU);
-    var now = performance.now();
-    livePoints.forEach(function(pt){
-      if (pt.code === 'CL') return;
-      var u = projectCobe(pt.lat, pt.lon, phi, theta);
-      if (u[2] <= 0.08) return;
-      var sp2 = toXY(u);
-      var x1 = sp2[0], y1 = sp2[1], x2 = hp[0], y2 = hp[1];
-      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
-      var dx = mx - 340, dy = my - 240, d = Math.sqrt(dx * dx + dy * dy) || 1;
-      var lift = 1 + 0.34 * (d / 221);
-      var cpx = 340 + dx * lift, cpy = 240 + dy * lift;
-      var grad = actx.createLinearGradient(x1, y1, x2, y2);
-      grad.addColorStop(0, 'rgba(255,110,145,0.75)');
-      grad.addColorStop(1, 'rgba(255,255,255,0.55)');
-      actx.beginPath(); actx.moveTo(x1, y1); actx.quadraticCurveTo(cpx, cpy, x2, y2);
-      actx.strokeStyle = grad; actx.lineWidth = 2.2; actx.stroke();
-      var tt = ((now / 1600) + (pt.lon + 180) / 360) % 1; if (tt < 0) tt += 1;
-      var qx = (1 - tt) * (1 - tt) * x1 + 2 * (1 - tt) * tt * cpx + tt * tt * x2;
-      var qy = (1 - tt) * (1 - tt) * y1 + 2 * (1 - tt) * tt * cpy + tt * tt * y2;
-      actx.beginPath(); actx.arc(qx, qy, 5, 0, Math.PI * 2); actx.fillStyle = 'rgba(255,110,145,0.35)'; actx.fill();
-      actx.beginPath(); actx.arc(qx, qy, 2.6, 0, Math.PI * 2); actx.fillStyle = '#ffffff'; actx.fill();
-    });
-  }
-  canvas.addEventListener('pointerdown', function(e){
-    drag = { x: e.clientX, y: e.clientY, phi: phi, theta: theta };
-    inertia = 0; lastDX = e.clientX; lastDT = performance.now();
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
-  });
-  canvas.addEventListener('pointermove', function(e){
-    if (!drag) return;
-    var now = performance.now();
-    if (lastDT) { var dt = now - lastDT; if (dt > 0) inertia = Math.max(-0.06, Math.min(0.06, (e.clientX - lastDX) / dt * 16 * 0.0055)); }
-    lastDX = e.clientX; lastDT = now;
-    phi = drag.phi + (e.clientX - drag.x) * 0.0055;
-    theta = Math.max(-0.7, Math.min(1.15, drag.theta + (e.clientY - drag.y) * 0.0035));
-  });
-  ['pointerup', 'pointercancel'].forEach(function(ev){
-    canvas.addEventListener(ev, function(){ drag = null; });
-  });
-  function startGlobe(){
-    if (cobeGlobe) { if (!cobePlaying) { cobeGlobe.toggle(); cobePlaying = true; } return; }
-    if (cobeLoading) return;
-    cobeLoading = true;
-    import('https://cdn.jsdelivr.net/npm/cobe@0.6.5/+esm').then(function(m){
-      cobeLoading = false;
-      try {
-        cobeGlobe = m.default(canvas, {
-          devicePixelRatio: 2,
-          width: 680, height: 480,
-          phi: phi, theta: theta,
-          dark: 0.85,
-          diffuse: 1.2,
-          scale: 1.15,
-          mapSamples: 18000,
-          mapBrightness: 10,
-          baseColor: [0.35, 0.42, 0.58],
-          markerColor: [1, 0.32, 0.45],
-          glowColor: [0.30, 0.11, 0.17],
-          markers: buildMarkers(),
-          onRender: function(state){
-            if (!drag) { phi += 0.0026 + inertia; inertia *= 0.95; if (Math.abs(inertia) < 0.00005) inertia = 0; }
-            state.phi = phi;
-            state.theta = theta;
-            state.markers = buildMarkers();
-            drawArcs();
-          }
-        });
-        cobePlaying = true;
-        if (!wrap.classList.contains('open')) { cobeGlobe.toggle(); cobePlaying = false; }
-      } catch (e) { console.warn('Cobe init:', e && e.message); }
-    }).catch(function(e){ cobeLoading = false; console.warn('Cobe load:', e && e.message); });
-  }
-  function stopGlobe(){
-    if (actx) actx.clearRect(0, 0, 680, 480);
-    if (cobeGlobe && cobePlaying) { cobeGlobe.toggle(); cobePlaying = false; }
-  }
-
-  var suppressHover = false, suppressFocus = false;
-  function openPopup(){
-    wrap.classList.add('open');
-    pill.setAttribute('aria-expanded', 'true');
-    startGlobe();
-  }
-  function closePopup(){
-    pinned = false;
-    wrap.classList.remove('open');
-    pill.setAttribute('aria-expanded', 'false');
-    stopGlobe();
-  }
-  wrap.addEventListener('mouseenter', function(){
-    suppressHover = false;
-    suppressFocus = false;
-    openPopup();
-  });
-  wrap.addEventListener('mouseleave', function(){
-    suppressHover = false;
-    if (!pinned && !(document.activeElement && wrap.contains(document.activeElement))) { wrap.classList.remove('open'); pill.setAttribute('aria-expanded', 'false'); stopGlobe(); }
-  });
-  wrap.addEventListener('focusin', function(){
-    suppressFocus = false;
-    openPopup();
-  });
-  wrap.addEventListener('focusout', function(e){
-    suppressFocus = false;
-    if (!pinned && !(e.relatedTarget && wrap.contains(e.relatedTarget))) { wrap.classList.remove('open'); pill.setAttribute('aria-expanded', 'false'); stopGlobe(); }
-  });
-  pill.addEventListener('click', function(){
-    if (pinned) {
-      closePopup();
-      suppressHover = true;
-      suppressFocus = true;
-      pill.blur();
-    } else {
-      pinned = true;
-      suppressHover = false;
-      suppressFocus = false;
-      openPopup();
-    }
-  });
-  addEventListener('scroll', function(){
-    if (!pinned && !wrap.classList.contains('open')) return;
-    closePopup();
-    suppressHover = true;
-    suppressFocus = true;
-    if (document.activeElement && wrap.contains(document.activeElement)) pill.blur();
-  }, { passive: true });
-  addEventListener('keydown', function(e){
-    if (e.key === 'Escape' && wrap.classList.contains('open')) {
-      closePopup();
-      suppressHover = true;
-      suppressFocus = true;
-      pill.blur();
-    }
-  });
-  document.addEventListener('click', function(e){
-    if (pinned && !wrap.contains(e.target)) closePopup();
-  });
-
-  function refresh(){
-    channel.presence.get().then(function(members){
-      if (!members) return;
-      pill.style.display = 'inline-flex';
-      if (popNum) popNum.textContent = members.length;
-      var counts = {};
-      members.forEach(function(mb){
-        var c = mb.data && mb.data.country;
-        if (typeof c === 'string') {
-          c = c.toUpperCase();
-          if (/^[A-Z]{2}$/.test(c)) counts[c] = (counts[c] || 0) + 1;
-        }
-      });
-      livePoints = Object.keys(counts).map(function(code){
-        var ll = CENTROIDS[code];
-        return ll ? { code: code, count: counts[code], lat: ll[0], lon: ll[1] } : null;
-      }).filter(Boolean);
-      if (popList) {
-        var top = Object.keys(counts).sort(function(a, b){ return counts[b] - counts[a]; }).slice(0, 5);
-        var max = top.length ? counts[top[0]] : 1;
-        popList.innerHTML = top.length ? top.map(function(c){
-          var pct = Math.max(12, Math.round(counts[c] / max * 100));
-          return '<span class="live-bar-row"><span>' + c + '</span><span class="live-bar"><i style="width:' + pct + '%"></i></span><b>' + counts[c] + '</b></span>';
-        }).join('') : '<span class="live-bar-row">Sin datos de ubicación</span>';
-      }
-    }).catch(function(err){ console.warn('Ably presence get:', err && (err.code + ' ' + err.message)); });
-  }
-
-  var geoPromise = (async function(){
-    try {
-      var r = await fetch('https://ipwho.is/');
-      var j = await r.json();
-      return (j && j.country_code) ? j.country_code : null;
-    } catch (e) { return null; }
-  })();
-
-  try {
-    var client = AblyPubSub.createClient({ key: ABLY_KEY, clientId: 'visitor-' + Math.random().toString(36).slice(2, 10) });
-    var channel = client.channels.get('visitors');
-    channel.presence.subscribe(refresh);
-    var entered = false;
-    function doEnter(country){
-      if (entered) return;
-      entered = true;
-      channel.presence.enter(country ? { country: country } : {}).then(function(){ refresh(); }).catch(function(err){ console.warn('Ably presence enter:', err && (err.code + ' ' + err.message)); refresh(); });
-      if (!country) {
-        geoPromise.then(function(c){
-          if (c) channel.presence.update({ country: c }).then(function(){ refresh(); }).catch(function(err2){ console.warn('Ably presence update:', err2 && (err2.code + ' ' + err2.message)); });
-        });
-      }
-    }
-    function startEnter(){
-      Promise.race([
-        geoPromise,
-        new Promise(function(res){ setTimeout(function(){ res(null); }, 1200); })
-      ]).then(doEnter);
-    }
-    channel.attach().then(startEnter).catch(function(err){ console.warn('Ably attach:', err && (err.code + ' ' + err.message)); startEnter(); });
-    setTimeout(startEnter, 6000);
-    window.addEventListener('beforeunload', function(){ channel.presence.leave(); });
-  } catch (e) { console.warn('Ably init:', e && (e.code + ' ' + e.message)); }
-})();
-
 </script>
 </body>
 </html>
