@@ -1,0 +1,11 @@
+name = "vejar-api"
+main = "worker/index.js"
+compatibility_date = "2026-12-15"
+
+[[durable_objects.bindings]]
+name = "RATE_LIMITER"
+class_name = "RateLimiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RateLimiter"]
