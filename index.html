@@ -515,11 +515,12 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <div class="contact-form" style="display:grid;gap:28px">
 <div><div class="cl" style="color:#f4f4f5;font-size:14px;margin-bottom:12px" data-en="Name (required)">Nombre (obligatorio)</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
-<label class="cl"><span data-en="Name">Nombre</span><input class="ci" type="text"></label>
-<label class="cl"><span data-en="Last name">Apellido</span><input class="ci" type="text"></label>
+<label class="cl"><span data-en="Name">Nombre</span><input class="ci" id="contact-name" name="name" type="text" autocomplete="given-name" maxlength="80" required></label>
+<label class="cl"><span data-en="Last name">Apellido</span><input class="ci" id="contact-lastname" name="lastName" type="text" autocomplete="family-name" maxlength="80"></label>
 </div></div>
-<label class="cl"><span data-en="Email (required)">Correo (obligatorio)</span><input class="ci" type="email"></label>
-<label class="cl"><span data-en="Message (required)">Mensaje (obligatorio)</span><textarea class="ci" rows="3" style="resize:none"></textarea></label>
+<label class="cl"><span data-en="Email (required)">Correo (obligatorio)</span><input class="ci" id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+<label class="cl"><span data-en="Message (required)">Mensaje (obligatorio)</span><textarea class="ci" id="contact-message" name="message" rows="3" maxlength="4000" required style="resize:vertical"></textarea></label>
+<label class="cl" aria-hidden="true" style="position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important" tabindex="-1">Leave this field empty<input type="text" id="contact-website" name="website" autocomplete="off" tabindex="-1"></label>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px"><button type="button" id="send" class="btn" style="border:0;cursor:pointer;font-family:inherit" data-en="Send">Enviar</button><a class="btn" href="https://wa.me/56983428506?text=Hola%20Luis%2C%20vi%20tu%20portafolio%20y%20quiero%20consultar%20por%20un%20proyecto" target="_blank" rel="noopener" style="border:0;cursor:pointer">WhatsApp →</a><span id="msg" role="status" style="font-size:13px;color:#9a9aa3"></span></div>
 </div>
 </div>
@@ -716,21 +717,26 @@ d.querySelectorAll('.card').forEach(function(c){
   });
 });
 
-/* Formulario: valida y abre el correo */
+/* Formulario: envío real mediante el endpoint seguro del servidor */
 var send=d.getElementById('send'),msg=d.getElementById('msg'),f=[].slice.call(d.querySelectorAll('#contacto .ci'));
-if(send)f.forEach(function(x){if(x.tagName!=='TEXTAREA')x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send.click()}})});
-if(send&&f.length>=4)send.addEventListener('click',function(){
+if(send&&f.length>=4)send.addEventListener('click',async function(){
   f.forEach(function(x){x.classList.remove('bad')});
   var n=f[0].value.trim(),a=f[1].value.trim(),mail=f[2].value.trim(),t=f[3].value.trim(),ok=true;
-  if(!n){f[0].classList.add('bad');ok=false}
+  if(n.length<2){f[0].classList.add('bad');ok=false}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){f[2].classList.add('bad');ok=false}
-  if(!t){f[3].classList.add('bad');ok=false}
+  if(t.length<10){f[3].classList.add('bad');ok=false}
   if(!ok){msg.textContent=T().fill;msg.style.color='#d8d8d2';return}
-  var body=(lang==='en'?"Hi, I'm ":'Hola, soy ')+n+(a?' '+a:'')+' ('+mail+').\n\n'+t;
-  location.href='mailto:luis@vejar.me?subject='+encodeURIComponent(T().subject+n)+'&body='+encodeURIComponent(body);
-  msg.textContent=T().opening;msg.style.color='#9a9aa3';
+  send.disabled=true;send.style.opacity='.55';
+  msg.textContent=lang==='en'?'Sending…':'Enviando…';msg.style.color='#9a9aa3';
+  try{
+    var response=await fetch('/api/contact',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:n,lastName:a,email:mail,message:t,website:(d.getElementById('contact-website')||{}).value||''})});
+    var result=await response.json().catch(function(){return {}});
+    if(!response.ok)throw new Error(response.status===429?(lang==='en'?'Too many attempts. Try later.':'Demasiados intentos. Prueba más tarde.'):(lang==='en'?'Could not send. Please try again.':'No se pudo enviar. Inténtalo nuevamente.'));
+    msg.textContent=lang==='en'?'Message sent. Thank you!':'Mensaje enviado. ¡Gracias!';msg.style.color='#b8e6c1';
+    f.forEach(function(x){x.value=''});
+  }catch(error){msg.textContent=error.message|| (lang==='en'?'Connection error.':'Error de conexión.');msg.style.color='#d8d8d2'}
+  finally{send.disabled=false;send.style.opacity=''}
 });
-
 /* Casos de estudio */
 var CASES={
 nocturne:{
@@ -795,9 +801,7 @@ if(cdlg){
 <script src="https://cdn.jsdelivr.net/npm/@ably/pubsub-device@3.3.0/dist/cdn/ably.min.js"></script>
 <script>
 (function(){
-  // TU API KEY DE ABLY VA SOLO EN ESTE ARCHIVO (reemplaza el marcador). Nunca la pegues en un chat.
-  var ABLY_KEY = 'Xeuw0w.vBTRYw:J2IWAkQpDI-fcQ1uwuHy5OUNm7jrnqOvkLxrek983W4';
-  if (!window.AblyPubSub || !ABLY_KEY || ABLY_KEY.indexOf('PEGA_') === 0) return;
+  if (!window.AblyPubSub) return;
   var pill = document.getElementById('liveCount');
   var num = document.getElementById('liveNum');
   var popNum = document.getElementById('livePopNum');
@@ -1015,7 +1019,7 @@ if(cdlg){
   })();
 
   try {
-    var client = AblyPubSub.createClient({ key: ABLY_KEY, clientId: 'visitor-' + Math.random().toString(36).slice(2, 10) });
+    var client = AblyPubSub.createClient({ authUrl: '/api/ably-token', authMethod: 'GET', clientId: 'visitor-' + Math.random().toString(36).slice(2, 10) });
     var channel = client.channels.get('visitors');
     channel.presence.subscribe(refresh);
     var entered = false;
