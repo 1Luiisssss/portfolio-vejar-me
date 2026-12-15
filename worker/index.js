@@ -157,6 +157,10 @@ export default {
     if (!isAllowedOrigin(request)) return json({ error: "Forbidden" }, 403);
 
     if (url.pathname === "/api/ably-token" && request.method === "GET") {
+      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+      if (!(await checkRateLimit(env, ip, 30, 3600000))) {
+        return json({ error: "Too many token requests" }, 429);
+      }
       return issueAblyToken(env);
     }
 
