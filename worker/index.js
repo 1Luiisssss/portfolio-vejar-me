@@ -1,13 +1,27 @@
 export class RateLimiter {
-  constructor(state) { this.state = state; }
+  constructor(state) {
+    this.state = state;
+  }
 
   async fetch(request) {
-    const { limit = 5, windowMs = 3600000 } = await request.json();
+    let input;
+    try {
+      input = await request.json();
+    } catch {
+      return new Response("Invalid limiter request", { status: 400 });
+    }
+
+    const limit = Number.isInteger(input.limit) && input.limit > 0 ? input.limit : 5;
+    const windowMs = Number.isInteger(input.windowMs) && input.windowMs > 0
+      ? input.windowMs
+      : 3600000;
+
     const now = Date.now();
     const timestamps = (await this.state.storage.get("timestamps") || [])
       .filter((timestamp) => now - timestamp < windowMs);
 
     if (timestamps.length >= limit) {
+      await this.state.storage.put("timestamps", timestamps);
       return Response.json({ ok: false }, { status: 429 });
     }
 
@@ -17,18 +31,58 @@ export class RateLimiter {
   }
 }
 
-const SITE_ORIGIN = "https://vejar.me";
+const ALLOWED_ORIGINS = new Set([
+  "https://vejar.me",
+  "https://www.vejar.me"
+]);
+
 const JSON_HEADERS = {
   "content-type": "application/json; charset=utf-8",
-  "cache-control": "no-store"
+  "cache-control": "no-store",
+  "x-content-type-options": "nosniff"
 };
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: JSON_HEADERS });
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { ...JSON_HEADERS, ...extraHeaders }
+  });
+}
+
+function requestOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (origin) return origin;
+
+  // Same-origin GET requests may omit the Origin header.
+  const referer = request.headers.get("Referer");
+  if (referer) {
+    try {
+      return new URL(referer).origin;
+    } catch {
+      return null;
+    }
+  }
+
+  if (request.headers.get("Sec-Fetch-Site") === "same-origin") {
+    return new URL(request.url).origin;
+  }
+
+  return null;
 }
 
 function isAllowedOrigin(request) {
-  return request.headers.get("Origin") === SITE_ORIGIN;
+  return ALLOWED_ORIGINS.has(requestOrigin(request));
+}
+
+function corsHeaders(request) {
+  const origin = requestOrigin(request);
+  if (!origin || !ALLOWED_ORIGINS.has(origin)) return {};
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "GET, POST, OPTIONS",
+    "access-control-allow-headers": "content-type",
+    "vary": "Origin"
+  };
 }
 
 async function checkRateLimit(env, ip, limit, windowMs) {
@@ -42,52 +96,69 @@ async function checkRateLimit(env, ip, limit, windowMs) {
   return response.status === 200;
 }
 
-async function issueAblyToken(env) {
+async function issueAblyToken(env, headers) {
   if (!env.ABLY_API_KEY || !env.ABLY_API_KEY.includes(":")) {
-    return json({ error: "Authentication service not configured" }, 503);
+    return json({ error: "Authentication service not configured" }, 503, headers);
   }
 
   const keyName = env.ABLY_API_KEY.split(":")[0];
-  const response = await fetch(
-    "https://rest.ably.io/keys/" + encodeURIComponent(keyName) + "/requestToken",
-    {
-      method: "POST",
-      headers: {
-        "authorization": "Basic " + btoa(env.ABLY_API_KEY),
-        "content-type": "application/json"
-      },
-      body: JSON.stringify({
-        capability: JSON.stringify({ visitors: ["subscribe", "presence"] }),
-        ttl: 3600000
-      })
-    }
-  );
+  let response;
+  try {
+    response = await fetch(
+      "https://rest.ably.io/keys/" + encodeURIComponent(keyName) + "/requestToken",
+      {
+        method: "POST",
+        headers: {
+          "authorization": "Basic " + btoa(env.ABLY_API_KEY),
+          "content-type": "application/json"
+        },
+        body: JSON.stringify({
+          capability: JSON.stringify({ visitors: ["subscribe", "presence"] }),
+          ttl: 3600000
+        })
+      }
+    );
+  } catch {
+    return json({ error: "Authentication service unavailable" }, 502, headers);
+  }
 
   if (!response.ok) {
-    return json({ error: "Could not issue access token" }, 502);
+    return json({ error: "Could not issue access token" }, 502, headers);
   }
 
-  return json(await response.json());
+  return json(await response.json(), 200, headers);
 }
 
-async function sendContact(request, env) {
+async function sendContact(request, env, headers) {
   if (!env.RESEND_API_KEY || !env.RESEND_FROM || !env.CONTACT_TO) {
-    return json({ error: "Contact service not configured" }, 503);
+    return json({ error: "Contact service not configured" }, 503, headers);
   }
 
-  const contentLength = Number(request.headers.get("content-length") || 0);
-  if (contentLength > 12000) return json({ error: "Message too large" }, 413);
+  let rawBody;
+  try {
+    rawBody = await request.text();
+  } catch {
+    return json({ error: "Invalid request" }, 400, headers);
+  }
+
+  if (new TextEncoder().encode(rawBody).byteLength > 12000) {
+    return json({ error: "Message too large" }, 413, headers);
+  }
 
   let data;
   try {
-    data = await request.json();
+    data = JSON.parse(rawBody);
   } catch {
-    return json({ error: "Invalid request" }, 400);
+    return json({ error: "Invalid request" }, 400, headers);
+  }
+
+  if (!data || typeof data !== "object" || Array.isArray(data)) {
+    return json({ error: "Invalid request" }, 400, headers);
   }
 
   // Honeypot: silently discard automated submissions.
   if (typeof data.website === "string" && data.website.trim()) {
-    return json({ ok: true });
+    return json({ ok: true }, 200, headers);
   }
 
   const name = String(data.name || "").trim().slice(0, 80);
@@ -100,12 +171,12 @@ async function sendContact(request, env) {
     !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
     message.length < 10
   ) {
-    return json({ error: "Please check the required fields" }, 400);
+    return json({ error: "Please check the required fields" }, 400, headers);
   }
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (!(await checkRateLimit(env, ip, 5, 3600000))) {
-    return json({ error: "Too many messages. Please try again later." }, 429);
+    return json({ error: "Too many messages. Please try again later." }, 429, headers);
   }
 
   const text = [
@@ -118,40 +189,38 @@ async function sendContact(request, env) {
     message
   ].join("\n");
 
-  const sent = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      "authorization": "Bearer " + env.RESEND_API_KEY,
-      "content-type": "application/json"
-    },
-    body: JSON.stringify({
-      from: env.RESEND_FROM,
-      to: [env.CONTACT_TO],
-      reply_to: email,
-      subject: "Portfolio contact — " + name,
-      text
-    })
-  });
+  let sent;
+  try {
+    sent = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "authorization": "Bearer " + env.RESEND_API_KEY,
+        "content-type": "application/json"
+      },
+      body: JSON.stringify({
+        from: env.RESEND_FROM,
+        to: [env.CONTACT_TO],
+        reply_to: email,
+        subject: "Portfolio contact — " + name,
+        text
+      })
+    });
+  } catch {
+    return json({ error: "Could not send message right now" }, 502, headers);
+  }
 
-  if (!sent.ok) return json({ error: "Could not send message right now" }, 502);
-  return json({ ok: true });
+  if (!sent.ok) return json({ error: "Could not send message right now" }, 502, headers);
+  return json({ ok: true }, 200, headers);
 }
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const headers = corsHeaders(request);
 
     if (request.method === "OPTIONS") {
       if (!isAllowedOrigin(request)) return new Response(null, { status: 403 });
-      return new Response(null, {
-        status: 204,
-        headers: {
-          "access-control-allow-origin": SITE_ORIGIN,
-          "access-control-allow-methods": "GET, POST, OPTIONS",
-          "access-control-allow-headers": "content-type",
-          "vary": "Origin"
-        }
-      });
+      return new Response(null, { status: 204, headers });
     }
 
     if (!isAllowedOrigin(request)) return json({ error: "Forbidden" }, 403);
@@ -159,15 +228,15 @@ export default {
     if (url.pathname === "/api/ably-token" && request.method === "GET") {
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
       if (!(await checkRateLimit(env, ip, 30, 3600000))) {
-        return json({ error: "Too many token requests" }, 429);
+        return json({ error: "Too many token requests" }, 429, headers);
       }
-      return issueAblyToken(env);
+      return issueAblyToken(env, headers);
     }
 
     if (url.pathname === "/api/contact" && request.method === "POST") {
-      return sendContact(request, env);
+      return sendContact(request, env, headers);
     }
 
-    return json({ error: "Not found" }, 404);
+    return json({ error: "Not found" }, 404, headers);
   }
 };
