@@ -96,12 +96,14 @@ async function checkRateLimit(env, ip, kind, limit, windowMs) {
   return response.status === 200;
 }
 
-async function issueAblyToken(env, headers) {
+async function issueAblyToken(env, headers, url) {
   if (!env.ABLY_API_KEY || !env.ABLY_API_KEY.includes(":")) {
     return json({ error: "Authentication service not configured" }, 503, headers);
   }
 
   const keyName = env.ABLY_API_KEY.split(":")[0];
+  const requestedClientId = url ? url.searchParams.get("clientId") || "" : "";
+  const clientId = /^[^\s*][^\s]{0,127}$/.test(requestedClientId) ? requestedClientId : null;
   let response;
   try {
     response = await fetch(
@@ -116,7 +118,8 @@ async function issueAblyToken(env, headers) {
           capability: JSON.stringify({ visitors: ["subscribe", "presence"] }),
           ttl: 3600000,
           timestamp: Date.now(),
-          keyName
+          keyName,
+          ...(clientId ? { clientId } : {})
         })
       }
     );
@@ -235,7 +238,7 @@ export default {
       if (!(await checkRateLimit(env, ip, "ably", 30, 3600000))) {
         return json({ error: "Too many token requests" }, 429, headers);
       }
-      return issueAblyToken(env, headers);
+      return issueAblyToken(env, headers, url);
     }
 
     if (url.pathname === "/api/contact" && request.method === "POST") {
