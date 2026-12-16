@@ -49,10 +49,16 @@ No se presupone que exista una dirección @vejar.me. Usa una dirección real que
 - Probar campos vacíos, correo inválido y más de 5 envíos por hora desde la misma IP.
 - Verificar que la clave nueva no aparezca en el código fuente ni en archivos públicos.
 
-## Estado
+## Estado (verificado el 2026-12-16)
 
-El Worker debe estar desplegado, con las rutas y los cuatro secretos configurados, antes de considerar operativos los endpoints. La clave anterior de Ably debe revocarse; un commit nuevo no puede invalidar una credencial ya expuesta.
+- Worker `vejar-api` desplegado desde esta rama (`main`) con las rutas `vejar.me/api/*` y `www.vejar.me/api/*`. El Worker `portfolio-vejar-me` ya no tiene rutas: no debe conectarse a este repositorio en Workers Builds.
+- Secretos configurados en `vejar-api` (solo nombres; los valores nunca van en el repo): `ABLY_API_KEY`, `RESEND_API_KEY`, `RESEND_FROM`, `CONTACT_TO`.
+- Ably: la clave anterior expuesta en el historial de Git (`Root`) fue revocada el 2026-12-16. La clave activa del servidor es `vejar-api server`, restringida al canal `visitors` (subscribe/presence). Un commit nuevo no invalida una credencial ya expuesta: siempre hay que revocarla en Ably.
+- Resend: dominio remitente verificado `mail.vejar.me` (registros DKIM y CNAME de envío en Cloudflare, DMARC `p=none`); los MX/SPF del apex de Namecheap no se modificaron.
+- Pruebas realizadas: token de Ably 200 con `clientId` identificado y presencia contando visitantes en el sitio; formulario con correo real entregado; validación 400, honeypot 200, cuerpo oversize 413, OPTIONS 204, origen no permitido 403.
 
-## Verificación de despliegue
+## Notas de implementación del Worker
 
-Este cambio documental sirve para comprobar que la integración de GitHub con Cloudflare Workers Builds detecta commits nuevos en la rama de producción. No modifica el diseño ni el código del sitio.
+- Los límites del Durable Object `RateLimiter` van en baldes separados por propósito (`ably` 30/h e `contact` 5/h por IP): no comparten cupo.
+- La solicitud de token a Ably incluye `timestamp`, `keyName` y el `clientId` que el SDK envía al endpoint; sin `clientId` Ably rechaza las operaciones de presencia (40161).
+- Los errores upstream de Ably/Resend se registran en los logs del Worker solo con código y mensaje, nunca con secretos.
