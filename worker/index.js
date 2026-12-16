@@ -85,8 +85,8 @@ function corsHeaders(request) {
   };
 }
 
-async function checkRateLimit(env, ip, limit, windowMs) {
-  const id = env.RATE_LIMITER.idFromName(ip || "unknown");
+async function checkRateLimit(env, ip, kind, limit, windowMs) {
+  const id = env.RATE_LIMITER.idFromName(`${ip || "unknown"}:${kind}`);
   const limiter = env.RATE_LIMITER.get(id);
   const response = await limiter.fetch("https://rate-limit.internal/check", {
     method: "POST",
@@ -175,7 +175,7 @@ async function sendContact(request, env, headers) {
   }
 
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (!(await checkRateLimit(env, ip, 5, 3600000))) {
+  if (!(await checkRateLimit(env, ip, "contact", 5, 3600000))) {
     return json({ error: "Too many messages. Please try again later." }, 429, headers);
   }
 
@@ -227,7 +227,7 @@ export default {
 
     if (url.pathname === "/api/ably-token" && request.method === "GET") {
       const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-      if (!(await checkRateLimit(env, ip, 30, 3600000))) {
+      if (!(await checkRateLimit(env, ip, "ably", 30, 3600000))) {
         return json({ error: "Too many token requests" }, 429, headers);
       }
       return issueAblyToken(env, headers);
