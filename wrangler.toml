@@ -1,6 +1,13 @@
 name = "vejar-api"
 main = "worker/index.js"
 compatibility_date = "2026-12-15"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "vejar.me/api/*", zone_name = "vejar.me" },
+  { pattern = "www.vejar.me/api/*", zone_name = "vejar.me" }
+]
 
 [[durable_objects.bindings]]
 name = "RATE_LIMITER"
