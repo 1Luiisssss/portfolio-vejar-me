@@ -114,15 +114,20 @@ async function issueAblyToken(env, headers) {
         },
         body: JSON.stringify({
           capability: JSON.stringify({ visitors: ["subscribe", "presence"] }),
-          ttl: 3600000
+          ttl: 3600000,
+          timestamp: Date.now(),
+          keyName
         })
       }
     );
-  } catch {
+  } catch (error) {
+    console.error("ably token fetch failed:", String(error && error.message || error).slice(0, 200));
     return json({ error: "Authentication service unavailable" }, 502, headers);
   }
 
   if (!response.ok) {
+    const detail = await response.text().catch(() => "");
+    console.error("ably token request failed:", response.status, detail.slice(0, 500));
     return json({ error: "Could not issue access token" }, 502, headers);
   }
 
