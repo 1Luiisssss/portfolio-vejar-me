@@ -52,3 +52,7 @@ No se presupone que exista una dirección @vejar.me. Usa una dirección real que
 ## Estado
 
 El Worker debe estar desplegado, con las rutas y los cuatro secretos configurados, antes de considerar operativos los endpoints. La clave anterior de Ably debe revocarse; un commit nuevo no puede invalidar una credencial ya expuesta.
+
+## Verificación de despliegue
+
+Este cambio documental sirve para comprobar que la integración de GitHub con Cloudflare Workers Builds detecta commits nuevos en la rama de producción. No modifica el diseño ni el código del sitio.
