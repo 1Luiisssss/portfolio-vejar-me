@@ -786,9 +786,7 @@ if(cdlg){
 <script src="https://cdn.jsdelivr.net/npm/@ably/pubsub-device@3.3.0/dist/cdn/ably.min.js"></script>
 <script>
 (function(){
-  // TU API KEY DE ABLY VA SOLO EN ESTE ARCHIVO (reemplaza el marcador). Nunca la pegues en un chat.
-  var ABLY_KEY = 'Xeuw0w.vBTRYw:J2IWAkQpDI-fcQ1uwuHy5OUNm7jrnqOvkLxrek983W4';
-  if (!window.AblyPubSub || !ABLY_KEY || ABLY_KEY.indexOf('PEGA_') === 0) return;
+  if (!window.AblyPubSub) return;
   var pill = document.getElementById('liveCount');
   var num = document.getElementById('liveNum');
   var popNum = document.getElementById('livePopNum');
@@ -1005,7 +1003,7 @@ if(cdlg){
   })();
 
   try {
-    var client = AblyPubSub.createClient({ key: ABLY_KEY, clientId: 'visitor-' + Math.random().toString(36).slice(2, 10) });
+    var client = AblyPubSub.createClient({ authUrl: '/api/ably-token', authMethod: 'GET', clientId: 'visitor-' + Math.random().toString(36).slice(2, 10) });
     var channel = client.channels.get('visitors');
     channel.presence.subscribe(refresh);
     var entered = false;
