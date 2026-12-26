@@ -543,6 +543,211 @@ document.querySelectorAll('[data-legal]').forEach(function(b){b.addEventListener
 document.querySelectorAll('.legal-dialog').forEach(function(d){var c=d.querySelector('[data-close-legal]');if(c)c.addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});});
 </script>
 
+<script>
+(function(){
+var d=document,h=d.documentElement,b=d.body,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+scrollTo(0,0);
+
+/* Idioma ES/EN */
+var I18N={
+  es:{title:'Ezrynn — Portafolio',desc:'Portafolio de Ezrynn (Luis Vejar): diseño web, identidad visual e interfaces desde Chillán, Chile.',fill:'Completa tu nombre, un correo válido y el mensaje.',opening:'Abriendo tu app de correo…',subject:'Contacto desde el portafolio — '},
+  en:{title:'Ezrynn — Portfolio',desc:'Ezrynn (Luis Vejar) portfolio: web design, visual identity and interfaces from Chillán, Chile.',fill:'Please fill in your name, a valid email and a message.',opening:'Opening your mail app…',subject:'Portfolio contact — '}
+};
+var lang='es';
+try{if(localStorage.getItem('lang')==='en')lang='en'}catch(e){}
+function T(){return I18N[lang]}
+function applyLang(l){
+  lang=l;
+  var L=I18N[l];
+  h.setAttribute('lang',l);
+  [].forEach.call(d.querySelectorAll('[data-en],[data-en-html]'),function(el){
+    if(el.dataset.esHtml===undefined)el.dataset.esHtml=el.innerHTML;
+    el.innerHTML=l==='en'?(el.getAttribute('data-en-html')||el.getAttribute('data-en')):el.dataset.esHtml;
+  });
+  [].forEach.call(d.querySelectorAll('[data-en-ph]'),function(el){
+    if(el.dataset.esPh===undefined)el.dataset.esPh=el.getAttribute('placeholder')||'';
+    el.setAttribute('placeholder',l==='en'?el.getAttribute('data-en-ph'):el.dataset.esPh);
+  });
+  [].forEach.call(d.querySelectorAll('[data-en-alt]'),function(el){
+    if(el.dataset.esAlt===undefined)el.dataset.esAlt=el.getAttribute('alt')||'';
+    el.setAttribute('alt',l==='en'?el.getAttribute('data-en-alt'):el.dataset.esAlt);
+  });
+  [].forEach.call(d.querySelectorAll('[data-en-aria]'),function(el){
+    if(el.dataset.esAria===undefined)el.dataset.esAria=el.getAttribute('aria-label')||'';
+    el.setAttribute('aria-label',l==='en'?el.getAttribute('data-en-aria'):el.dataset.esAria);
+  });
+  d.title=L.title;
+  var md=d.querySelector('meta[name="description"]');if(md)md.setAttribute('content',L.desc);
+  var lb=d.getElementById('lang');
+  if(lb){lb.textContent=l==='es'?'EN':'ES';lb.setAttribute('aria-label',l==='es'?'EN · Cambiar a inglés':'ES · Switch to Spanish')}
+  var hh=d.getElementById('hero');
+  if(hh){var ht=hh.querySelector('h1');if(ht)ht.setAttribute('aria-label',(ht.innerText||ht.textContent).replace(/\s+/g,' ').trim())}
+}
+applyLang(lang);
+var langBtn=d.getElementById('lang');
+if(langBtn)langBtn.addEventListener('click',function(){
+  applyLang(lang==='es'?'en':'es');
+  try{localStorage.setItem('lang',lang)}catch(e){}
+});
+
+/* Hero: palabras del titular y elementos escalonados */
+var hero=d.getElementById('hero'),h1=hero.querySelector('h1');
+(function(el){
+  var label=(el.innerText||el.textContent).replace(/\s+/g,' ').trim(),nodes=[].slice.call(el.childNodes),i=0;
+  el.setAttribute('aria-label',label);el.textContent='';
+  nodes.forEach(function(n){
+    if(n.nodeType===3){
+      n.textContent.split(/(\s+)/).forEach(function(t){
+        if(!t)return;
+        if(/^\s+$/.test(t)){el.appendChild(d.createTextNode(' '));return}
+        var w=d.createElement('span'),s=d.createElement('span');
+        w.className='w';w.setAttribute('aria-hidden','true');s.className='wi';s.textContent=t;
+        s.style.setProperty('--d',(0.1+i*0.09)+'s');w.appendChild(s);el.appendChild(w);i++;
+      });
+    }else{el.appendChild(n)}
+  });
+})(h1);
+[].forEach.call(hero.children,function(c,i){if(c!==h1){c.classList.add('hz');c.style.setProperty('--d',(0.35+i*0.13)+'s')}});
+
+/* Pantalla de carga */
+var pre=d.getElementById('pre');
+function go(){b.classList.add('ready')}
+if(rm||!pre){if(pre)pre.remove();h.classList.remove('lock');go()}
+else{
+  var word=pre.querySelector('.pre-word'),num=pre.querySelector('.pre-num'),fill=pre.querySelector('.pre-bar i');
+  var loaded=false,t0=performance.now(),dur=1600;
+  h.classList.add('lock');
+  Promise.all([
+    (d.fonts&&d.fonts.ready)?d.fonts.ready:Promise.resolve(),
+    new Promise(function(r){if(d.readyState==='complete')r();else addEventListener('load',r)})
+  ]).then(function(){loaded=true});
+  setTimeout(function(){loaded=true},4000);
+  (function tick(now){
+    var p=Math.min((now-t0)/dur,1),v=1-Math.pow(1-p,3);
+    if(!loaded)v=Math.min(v,0.92);
+    word.style.setProperty('--p',(v*100)+'%');
+    num.textContent=String(Math.round(v*100)).padStart(2,'0');
+    fill.style.transform='scaleX('+v+')';
+    if(p>=1&&loaded){
+      pre.classList.add('out');h.classList.remove('lock');
+      setTimeout(go,380);setTimeout(function(){pre.remove()},1100);return;
+    }
+    requestAnimationFrame(tick);
+  })(t0);
+}
+
+/* Revelado al hacer scroll */
+var sel='.sec .eb,.sec .h2,.sec .lead,.grid .card,.wall-row,details,.chip,#sobre-mi>div[style*="border-radius:20px"],#contacto>h2,#contacto>div:not(.eb),footer>div';
+var items=[].slice.call(d.querySelectorAll(sel)).filter(function(el){return !el.closest('#hero')});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');io.unobserve(el);
+  setTimeout(function(){el.classList.add('done')},1600);
+})},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
+items.forEach(function(el){
+  var idx=[].indexOf.call(el.parentNode.children,el);
+  el.classList.add('rv');el.style.setProperty('--d',(Math.min(idx,6)*0.08)+'s');io.observe(el);
+});
+
+/* Barra de progreso, nav y seccion activa */
+var nav=d.querySelector('.nav'),bar=d.getElementById('bar'),busy=false;
+function onScroll(){
+  var max=h.scrollHeight-innerHeight;
+  bar.style.transform='scaleX('+(max>0?Math.min(scrollY/max,1):0)+')';
+  nav.classList.toggle('sc',scrollY>20);busy=false;
+}
+addEventListener('scroll',function(){if(!busy){busy=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+var links=[].slice.call(d.querySelectorAll('.links a'));
+var so=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(e.isIntersecting)links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)});
+})},{rootMargin:'-45% 0px -50% 0px'});
+links.forEach(function(a){var s=d.querySelector(a.getAttribute('href'));if(s)so.observe(s)});
+
+/* Luz que sigue al cursor en las tarjetas */
+d.querySelectorAll('.card').forEach(function(c){
+  c.addEventListener('pointermove',function(e){
+    var r=c.getBoundingClientRect();
+    c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');
+  });
+});
+
+/* Formulario: valida y abre el correo */
+var send=d.getElementById('send'),msg=d.getElementById('msg'),f=[].slice.call(d.querySelectorAll('#contacto .ci'));
+if(send)f.forEach(function(x){if(x.tagName!=='TEXTAREA')x.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();send.click()}})});
+if(send&&f.length>=4)send.addEventListener('click',function(){
+  f.forEach(function(x){x.classList.remove('bad')});
+  var n=f[0].value.trim(),a=f[1].value.trim(),mail=f[2].value.trim(),t=f[3].value.trim(),ok=true;
+  if(!n){f[0].classList.add('bad');ok=false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){f[2].classList.add('bad');ok=false}
+  if(!t){f[3].classList.add('bad');ok=false}
+  if(!ok){msg.textContent=T().fill;msg.style.color='#d8d8d2';return}
+  var body=(lang==='en'?"Hi, I'm ":'Hola, soy ')+n+(a?' '+a:'')+' ('+mail+').\n\n'+t;
+  location.href='mailto:luis@vejar.me?subject='+encodeURIComponent(T().subject+n)+'&body='+encodeURIComponent(body);
+  msg.textContent=T().opening;msg.style.color='#9a9aa3';
+});
+
+/* Casos de estudio */
+var CASES={
+nocturne:{
+  es:{kind:'Proyecto de portafolio · E-commerce',title:'NOCTURNE',sub:'Moda de lujo · Dark editorial · 2026',problem:'Las tiendas de lujo online suelen caer en plantillas genéricas: catálogo plano, poca atmósfera y una experiencia que no está a la altura del producto.',solution:'Sistema editorial oscuro: tipografía de alto contraste, grilla amplia de producto y microinteracciones sobrias. El negro es lienzo, no decoración.',result:'Identidad y home de tienda resueltos: sistema tipográfico, grilla responsive y guía para catálogo, ficha y checkout.'},
+  en:{kind:'Portfolio project · E-commerce',title:'NOCTURNE',sub:'Luxury fashion · Dark editorial · 2026',problem:"Luxury stores online often fall into generic templates: flat catalogs, little atmosphere and an experience that doesn't match the product.",solution:'A dark editorial system: high-contrast type, a generous product grid and restrained micro-interactions. Black is the canvas, not decoration.',result:'Identity and store home resolved: type system, responsive grid and guidelines for catalog, product page and checkout.'}
+},
+inkdark:{
+  es:{kind:'Proyecto de portafolio · Identidad + sitio',title:'INKDARK',sub:'Estudio de tatuajes · Neo-noir · 2026',problem:'Los estudios de tatuaje compiten en Instagram, pero sus sitios rara vez transmiten el estilo que venden ni hacen fácil reservar.',solution:'Identidad neo-noir de alto contraste y una landing con galería, estilos y reserva directa por WhatsApp.',result:'Marca y sitio coherentes: el visitante entiende el estilo del estudio en segundos y puede reservar sin salir de la página.'},
+  en:{kind:'Portfolio project · Identity + website',title:'INKDARK',sub:'Tattoo studio · Neo-noir · 2026',problem:"Tattoo studios compete on Instagram, but their websites rarely convey the style they sell or make booking easy.",solution:'A high-contrast neo-noir identity and a landing page with gallery, styles and direct WhatsApp booking.',result:"Consistent brand and site: visitors get the studio's style in seconds and can book without leaving the page."}
+},
+ficus:{
+  es:{kind:'Proyecto de portafolio · Landing',title:'Ficus Restaurante',sub:'Restaurante · Chillán · 2026',problem:'Carta en PDF, horarios en una story y reservas por DM: la información del restaurante vive dispersa en redes.',solution:'Landing de una página con carta, horarios, ubicación y CTA de reserva; jerarquía clara y lectura cómoda en móvil.',result:'Todo en un solo lugar y un camino directo a la reserva, sin depender del algoritmo.'},
+  en:{kind:'Portfolio project · Landing page',title:'Ficus Restaurant',sub:'Restaurant · Chillán · 2026',problem:"Menu in a PDF, hours in a story and bookings by DM: the restaurant's information lives scattered across social media.",solution:'A one-page landing with menu, hours, location and a booking CTA; clear hierarchy and comfortable mobile reading.',result:'Everything in one place and a direct path to booking, without depending on the algorithm.'}
+},
+jorge:{
+  es:{kind:'Proyecto de portafolio · Landing',title:'Jorge Barber Shop',sub:'Barbería · Chillán · 2026',problem:'La barbería solo existía en Instagram: sin horarios claros ni una forma rápida de agendar.',solution:'Landing con servicios, precios, horarios y botón de WhatsApp con mensaje pre-escrito.',result:'Un enlace único para compartir y agendar en dos toques.'},
+  en:{kind:'Portfolio project · Landing page',title:'Jorge Barber Shop',sub:'Barbershop · Chillán · 2026',problem:'The barbershop only existed on Instagram: no clear hours and no quick way to book.',solution:'A landing page with services, prices, hours and a WhatsApp button with a pre-written message.',result:'One link to share and book in two taps.'}
+},
+astrumsmp:{
+  es:{kind:'Proyecto real · Web de comunidad',title:'AstrumSMP',sub:'Servidor de Minecraft · 2026',problem:'La comunidad vivía en Discord: reglas, roadmap y estado del servidor dispersos, y los jugadores nuevos no sabían por dónde partir.',solution:'Sitio con animaciones GSAP, secciones de normativa, roadmap y accesos; backend propio y despliegue continuo.',result:'Un punto de entrada claro para nuevos jugadores y una base para anunciar temporadas sin depender solo de Discord.'},
+  en:{kind:'Real project · Community website',title:'AstrumSMP',sub:'Minecraft server · 2026',problem:"The community lived on Discord: rules, roadmap and server status scattered, and new players didn't know where to start.",solution:'A site with GSAP animations, rules, roadmap and access sections; a custom backend and continuous deployment.',result:'A clear entry point for new players and a base to announce seasons without relying only on Discord.'}
+},
+mods:{
+  es:{kind:'En desarrollo · Fabric',title:'Mods de Minecraft',sub:'Rendimiento y economía · 2026',problem:'Servidores pequeños pelean con el rendimiento y con una economía que no escala; los mods existentes suelen ser pesados o cerrados.',solution:'BoosterLite (rendimiento ligero) y SmartEco (economía configurable) como mods Fabric independientes, con configuración simple.',result:'Ambos en desarrollo activo; todavía sin descargas públicas. El portafolio documenta el proceso, no promesas.'},
+  en:{kind:'In development · Fabric',title:'Minecraft Mods',sub:'Performance & economy · 2026',problem:"Small servers struggle with performance and an economy that doesn't scale; existing mods are often heavy or closed-source.",solution:'BoosterLite (lightweight performance) and SmartEco (configurable economy) as standalone Fabric mods, with simple configuration.',result:'Both in active development; no public downloads yet. The portfolio documents the process, not promises.'}
+}
+};
+var cdlg=d.getElementById('case');
+function openCase(id){
+  var c=CASES[id];if(!c||!cdlg)return;
+  var x=c[lang]||c.es;
+  d.getElementById('case-kind').textContent=x.kind;
+  d.getElementById('case-title').textContent=x.title;
+  d.getElementById('case-sub').textContent=x.sub;
+  d.getElementById('case-p').textContent=x.problem;
+  d.getElementById('case-s').textContent=x.solution;
+  d.getElementById('case-r').textContent=x.result;
+  if(typeof cdlg.showModal==='function'&&!cdlg.open){cdlg.showModal();h.classList.add('lock')}
+}
+[].forEach.call(d.querySelectorAll('[data-case]'),function(btn){
+  btn.addEventListener('click',function(){openCase(btn.getAttribute('data-case'))});
+});
+if(cdlg){
+  var closeCase=function(){
+    if(!cdlg.open)return;
+    if(rm){cdlg.close();return}
+    if(cdlg.dataset.closing)return;
+    cdlg.dataset.closing='1';
+    cdlg.classList.add('closing');
+    setTimeout(function(){cdlg.classList.remove('closing');delete cdlg.dataset.closing;cdlg.close();},190);
+  };
+  var cxb=d.getElementById('case-x');
+  if(cxb)cxb.addEventListener('click',function(){closeCase()});
+  cdlg.addEventListener('close',function(){h.classList.remove('lock')});
+  cdlg.addEventListener('cancel',function(e){e.preventDefault();closeCase()});
+  cdlg.addEventListener('click',function(e){if(e.target===cdlg)closeCase()});
+  var cta=d.getElementById('case-cta');
+  if(cta)cta.addEventListener('click',function(){closeCase()});
+}
+})();
+</script>
+
 
 </body>
 </html>
