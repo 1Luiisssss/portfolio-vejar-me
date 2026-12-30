@@ -461,7 +461,7 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 </section>
 
 
-<section class="sec" id="resenas">
+<section class="sec" id="resenas" hidden>
   <div class="eb"><i></i><span data-en="Reviews">Reseñas</span></div>
   <h2 class="h2" data-en="Client reviews">Reseñas de clientes</h2>
   <p class="lead" data-en="Approved reviews from people who hired Ezrynn.">Reseñas aprobadas de clientes de Ezrynn.</p>
@@ -884,10 +884,10 @@ if(cdlg){
             +'<p>'+esc(rv.comment)+'</p>';
           list.appendChild(card);
         });
-        if(empty)empty.hidden=reviews.length>0;
+        var sec=document.getElementById('resenas');if(sec)sec.hidden=!(reviews.length>0);if(empty)empty.hidden=reviews.length>0;
       })
       .catch(function(){
-        summary.textContent='No se pudieron cargar las reseñas.';
+        var sec2=document.getElementById('resenas');if(sec2)sec2.hidden=true;summary.textContent='No se pudieron cargar las reseñas.';
         if(starsBox)starsBox.innerHTML=boxes(0);
       });
   }
