@@ -6,13 +6,23 @@ preview_urls = false
 
 routes = [
   { pattern = "vejar.me/api/*", zone_name = "vejar.me" },
-  { pattern = "www.vejar.me/api/*", zone_name = "vejar.me" }
+  { pattern = "www.vejar.me/api/*", zone_name = "vejar.me" },
+  { pattern = "vejar.me/.well-known/security.txt", zone_name = "vejar.me" },
+  { pattern = "www.vejar.me/.well-known/security.txt", zone_name = "vejar.me" }
 ]
 
 [[durable_objects.bindings]]
 name = "RATE_LIMITER"
 class_name = "RateLimiter"
 
+[[durable_objects.bindings]]
+name = "REVIEWS"
+class_name = "ReviewsStore"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["RateLimiter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["ReviewsStore"]
