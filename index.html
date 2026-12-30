@@ -24,7 +24,26 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Crect%20width=%27100%27%20height=%27100%27%20rx=%2722%27%20fill=%27%23000%27/%3E%3Cpolygon%20fill=%27%23fff%27%20transform=%27translate%2821.00%2022.12%29%20scale%280.1607%29%27%20points=%27135%2C0%20134%2C117%2027%2C78%200%2C163%20111%2C198%2039%2C294%20111%2C346%20179%2C249%20248%2C346%20319%2C293%20249%2C198%20360%2C161%20332%2C78%20225%2C117%20225%2C0%27/%3E%3C/svg%3E">
 <script>document.documentElement.className+=' js'</script>
-<noscript><style>#pre{display:none}.hz,.rv,.wi{opacity:1!important;transform:none!important}.js .nav{transform:none}</style></noscript>
+<noscript><style>#pre{display:none}.hz,.rv,.wi{opacity:1!important;transform:none!important}.js .nav{transform:none}
+/* Reseñas moderadas */
+.reviews-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 16px;margin-top:22px;color:#d8d8d2;font-size:15px}
+.reviews-stars{display:inline-flex;gap:4px}
+.reviews-stars .tp-box{width:24px;height:24px;background:#00b67a;display:grid;place-items:center;color:#fff;font-size:14px;line-height:1}
+.reviews-stars .tp-box.empty{background:rgba(255,255,255,.14);color:rgba(255,255,255,.65)}
+.reviews-list{margin-top:28px}
+.reviews-form{max-width:560px;margin:36px auto 0;text-align:left}
+.review-stars-input{display:flex;gap:6px;margin:4px 0 14px}
+.review-stars-input button{width:42px;height:42px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.03);color:#8b8b94;font-size:20px;cursor:pointer}
+.review-stars-input button.active{color:#fff;border-color:rgba(255,77,109,.65);background:rgba(255,77,109,.14)}
+.review-stars-input button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.review-card{padding:22px}
+.review-card .who{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:10px}
+.review-card .name{font-weight:700;color:#f4f4f5}
+.review-card .when{font-size:12px;color:#8b8b94;white-space:nowrap}
+.review-card p{margin:0}
+.reviews-empty{color:#9a9aa3;text-align:center;margin-top:18px}
+
+</style></noscript>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&family=UnifrakturCook:wght@700&family=Oswald:wght@600&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@700&family=Baloo+2:wght@800&display=swap" rel="stylesheet">
 <script data-goatcounter="https://vejar.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
@@ -441,6 +460,42 @@ body,body *{font-family:'Inter',system-ui,sans-serif!important}
 <details><summary><span data-en="How can I contact you?">¿Cómo te contacto?</span><span class="plus" aria-hidden="true">+</span></summary><p data-en="Email me at luis@vejar.me and I'll reply soon.">Escríbeme a luis@vejar.me y te respondo pronto.</p></details>
 </section>
 
+
+<section class="sec" id="resenas">
+  <div class="eb"><i></i><span data-en="Reviews">Reseñas</span></div>
+  <h2 class="h2" data-en="Client reviews">Reseñas de clientes</h2>
+  <p class="lead" data-en="Approved reviews from people who hired Ezrynn.">Reseñas aprobadas de clientes de Ezrynn.</p>
+  <div class="reviews-summary" id="reviewsSummary" aria-live="polite">
+    <span class="reviews-stars" id="reviewsStars" aria-hidden="true"></span>
+    <span id="reviewsSummaryText">Cargando reseñas…</span>
+  </div>
+  <div class="grid reviews-list" id="reviewsList"></div>
+  <p class="reviews-empty" id="reviewsEmpty" hidden>Todavía no hay reseñas aprobadas. Sé la primera persona en dejar una.</p>
+
+  <form class="reviews-form" id="reviewForm" novalidate>
+    <div><div class="cl" data-en="Your name (required)">Tu nombre (obligatorio)</div>
+      <input class="ci" id="review-name" name="name" type="text" autocomplete="name" maxlength="60" required>
+    </div>
+    <div style="margin-top:18px"><div class="cl" data-en="Your rating (required)">Tu calificación (obligatoria)</div>
+      <div class="review-stars-input" id="reviewStarsInput" role="radiogroup" aria-label="Estrellas de 1 a 5">
+        <button type="button" data-rating="1" role="radio" aria-checked="false" aria-label="1 estrella">★</button>
+        <button type="button" data-rating="2" role="radio" aria-checked="false" aria-label="2 estrellas">★</button>
+        <button type="button" data-rating="3" role="radio" aria-checked="false" aria-label="3 estrellas">★</button>
+        <button type="button" data-rating="4" role="radio" aria-checked="false" aria-label="4 estrellas">★</button>
+        <button type="button" data-rating="5" role="radio" aria-checked="false" aria-label="5 estrellas">★</button>
+      </div>
+    </div>
+    <div style="margin-top:8px"><div class="cl" data-en="Your review (required)">Tu reseña (obligatoria)</div>
+      <textarea class="ci" id="review-comment" name="comment" rows="4" maxlength="600" required style="resize:vertical"></textarea>
+    </div>
+    <label class="cl" aria-hidden="true" style="position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important" tabindex="-1">Leave this field empty<input type="text" id="review-website" name="website" autocomplete="off" tabindex="-1"></label>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:20px">
+      <button type="submit" class="btn" id="reviewSend" data-en="Send review">Enviar reseña</button>
+      <span id="reviewMsg" role="status" style="font-size:13px;color:#9a9aa3"></span>
+    </div>
+    <p style="color:#8b8b94;font-size:12px;line-height:1.6;margin-top:12px" data-en="Reviews are published only after moderation.">Las reseñas se publican solo después de moderación.</p>
+  </form>
+</section>
 <section class="sec" id="contacto" style="padding-bottom:96px;background:radial-gradient(ellipse 60% 55% at 50% 100%,rgba(255,255,255,.35),transparent 75%)">
 <div class="cta-block">
 <div class="eb" style="justify-content:flex-start"><i></i><span data-en="Contact">Contacto</span></div>
@@ -786,5 +841,84 @@ if(cdlg){
 })();
 </script>
 <script>(function(){var y=document.getElementById('year');if(y)y.textContent=new Date().getFullYear();})();</script>
+
+<script>
+(function(){
+  var summary=document.getElementById('reviewsSummaryText'),starsBox=document.getElementById('reviewsStars'),
+      list=document.getElementById('reviewsList'),empty=document.getElementById('reviewsEmpty'),
+      form=document.getElementById('reviewForm'),sendBtn=document.getElementById('reviewSend'),msg=document.getElementById('reviewMsg');
+  if(!summary||!list||!form)return;
+  var rating=0;
+  var starBtns=Array.prototype.slice.call(document.querySelectorAll('#reviewStarsInput button'));
+  function paintStars(n){
+    starBtns.forEach(function(b){
+      var v=Number(b.getAttribute('data-rating'));
+      b.classList.toggle('active',v<=n);
+      b.setAttribute('aria-checked',v===n?'true':'false');
+    });
+  }
+  starBtns.forEach(function(b){
+    b.addEventListener('click',function(){rating=Number(b.getAttribute('data-rating'));paintStars(rating);});
+  });
+  function esc(s){var d=document.createElement('div');d.textContent=String(s==null?'':s);return d.innerHTML;}
+  function boxes(avg){
+    var out='';
+    for(var i=1;i<=5;i++){out+='<span class="tp-box'+(avg>=i-0.25?'':' empty')+'">★</span>';}
+    return out;
+  }
+  function loadReviews(){
+    return fetch('/api/reviews',{headers:{'accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(data){
+        var reviews=Array.isArray(data.reviews)?data.reviews:[];
+        var avg=Number(data.average||0),count=Number(data.count||reviews.length||0);
+        if(starsBox)starsBox.innerHTML=boxes(avg);
+        summary.textContent=count>0?('Excelente '+avg.toFixed(1).replace('.',',')+' · '+count+(count===1?' reseña verificada':' reseñas verificadas')):'Todavía no hay reseñas aprobadas';
+        list.innerHTML='';
+        reviews.forEach(function(rv){
+          var card=document.createElement('article');card.className='card review-card';
+          var when='';
+          try{when=new Date(Number(rv.createdAt)).toLocaleDateString(document.documentElement.lang==='en'?'en':'es-CL',{year:'numeric',month:'short'});}catch(e){}
+          card.innerHTML='<div class="who"><span class="name">'+esc(rv.name)+'</span><span class="when">'+esc(when)+'</span></div>'
+            +'<div class="reviews-stars" style="margin-bottom:10px" aria-label="'+esc(rv.rating)+' de 5 estrellas">'+boxes(Number(rv.rating))+'</div>'
+            +'<p>'+esc(rv.comment)+'</p>';
+          list.appendChild(card);
+        });
+        if(empty)empty.hidden=reviews.length>0;
+      })
+      .catch(function(){
+        summary.textContent='No se pudieron cargar las reseñas.';
+        if(starsBox)starsBox.innerHTML=boxes(0);
+      });
+  }
+  loadReviews();
+  form.addEventListener('submit',async function(ev){
+    ev.preventDefault();
+    var name=document.getElementById('review-name').value.trim();
+    var comment=document.getElementById('review-comment').value.trim();
+    var website=(document.getElementById('review-website')||{}).value||'';
+    var en=document.documentElement.lang==='en';
+    function fail(t){msg.textContent=t;msg.style.color='#d8d8d2';}
+    if(name.length<2||rating<1||rating>5||comment.length<5){
+      fail(en?'Please add your name, stars and a short review.':'Agrega tu nombre, las estrellas y una reseña breve.');
+      return;
+    }
+    sendBtn.disabled=true;sendBtn.style.opacity='.55';
+    msg.textContent=en?'Sending\u2026':'Enviando\u2026';msg.style.color='#9a9aa3';
+    try{
+      var response=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:name,rating:rating,comment:comment,website:website})});
+      var result=await response.json().catch(function(){return {};});
+      if(!response.ok)throw new Error(response.status===429?(en?'Too many attempts. Try later.':'Demasiados intentos. Prueba más tarde.'):(en?'Could not send. Please try again.':'No se pudo enviar. Inténtalo nuevamente.'));
+      msg.textContent=en?'Thanks! Your review is pending moderation.':'\u00a1Gracias! Tu reseña quedó pendiente de moderación.';
+      msg.style.color='#b8e6c1';
+      form.reset();rating=0;paintStars(0);
+    }catch(error){
+      fail(error.message||(en?'Connection error.':'Error de conexión.'));
+    }finally{
+      sendBtn.disabled=false;sendBtn.style.opacity='';
+    }
+  });
+})();
+</script>
 </body>
 </html>
